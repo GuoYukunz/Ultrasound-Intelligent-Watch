@@ -1,0 +1,346 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+    <fileVersion>2</fileVersion>
+    <fileChecksum>3999173144</fileChecksum>
+    <configuration>
+        <name>Debug</name>
+        <outputs>
+            <file>$PROJ_DIR$\TDC-GP22.c</file>
+            <file>$PROJ_DIR$\functions.c</file>
+            <file>$PROJ_DIR$\lcd.c</file>
+            <file>$PROJ_DIR$\params.c</file>
+            <file>$PROJ_DIR$\main.c</file>
+            <file>$PROJ_DIR$\Debug\Exe\CSSBV1.0.ulp</file>
+            <file>$PROJ_DIR$\Debug\Obj\functions.pbi</file>
+            <file>$TOOLKIT_DIR$\lib\dlib\dl430xlfn.r43</file>
+            <file>$PROJ_DIR$\lcd.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\params.pbi</file>
+            <file>$PROJ_DIR$\Debug\Obj\functions.r43</file>
+            <file>$TOOLKIT_DIR$\inc\msp430x54x.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\UCS.r43</file>
+            <file>$PROJ_DIR$\Debug\Obj\TimerB0.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\in430.h</file>
+            <file>$PROJ_DIR$\UCS.c</file>
+            <file>$PROJ_DIR$\Debug\Exe\CSSBV1.0.d43</file>
+            <file>$PROJ_DIR$\TimerA0.c</file>
+            <file>$PROJ_DIR$\TDC-GP22.h</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\ystdio.h</file>
+            <file>$PROJ_DIR$\Debug\List\CSSBV1.0.map</file>
+            <file>$PROJ_DIR$\Debug\Obj\TimerB0.r43</file>
+            <file>$PROJ_DIR$\UCS.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\CSSBV1.pbd</file>
+            <file>$PROJ_DIR$\Debug\Obj\TDC-GP22.r43</file>
+            <file>$PROJ_DIR$\Debug\Obj\RS485.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\ysizet.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\TimerA0.r43</file>
+            <file>$PROJ_DIR$\Debug\Obj\main.pbi</file>
+            <file>$PROJ_DIR$\Debug\Obj\TDC-GP22.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\intrinsics.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\lcd.r43</file>
+            <file>$PROJ_DIR$\RS485.c</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\stdio.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\TDC-GP21.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\xencoding_limits.h</file>
+            <file>$PROJ_DIR$\Debug\Exe\CSSBV1.0.txt</file>
+            <file>$PROJ_DIR$\TimerA0.h</file>
+            <file>$PROJ_DIR$\&lt;invalid loc&gt;</file>
+            <file>$PROJ_DIR$\Debug\Obj\params.r43</file>
+            <file>$PROJ_DIR$\Debug\Obj\lcd.pbi</file>
+            <file>$PROJ_DIR$\Debug\Obj\UCS.pbi</file>
+            <file>$PROJ_DIR$\functions.h</file>
+            <file>$PROJ_DIR$\TDC-GP21.c</file>
+            <file>$TOOLKIT_DIR$\config\lnk430F5438A.xcl</file>
+            <file>$PROJ_DIR$\TimerB0.c</file>
+            <file>$TOOLKIT_DIR$\lib\dlib\dl430xlfn.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\TDC-GP21.r43</file>
+            <file>$PROJ_DIR$\TDC-GP21.h</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\yvals.h</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\string.h</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\ycheck.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\RS485.r43</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\DLib_Threads.h</file>
+            <file>$PROJ_DIR$\params.h</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\DLib_Product.h</file>
+            <file>$TOOLKIT_DIR$\config\multiplier32_loc2.xcl</file>
+            <file>$TOOLKIT_DIR$\inc\msp430f437.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\TimerA0.pbi</file>
+            <file>$TOOLKIT_DIR$\inc\dlib\c\DLib_Defaults.h</file>
+            <file>$PROJ_DIR$\Debug\Obj\main.r43</file>
+            <file>$TOOLKIT_DIR$\lib\dlib\dl430xllfn.h</file>
+            <file>$TOOLKIT_DIR$\config\linker\multiplier32.xcl</file>
+            <file>$TOOLKIT_DIR$\config\linker\lnk430f5438a.xcl</file>
+            <file>$TOOLKIT_DIR$\lib\dlib\dl430xllfn.r43</file>
+        </outputs>
+        <file>
+            <name>$PROJ_DIR$\TDC-GP22.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 24</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 29</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 11 14 30 18 54 42 33 51 49 59 61 55 35 53 26 19 37 50 8</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 11 14 30 18 54 42 33 51 49 59 46 55 35 53 26 19 37 50 8</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\functions.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 10</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 6</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 54</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 54</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\lcd.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 31</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 40</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 11 14 30 42 54 8</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 54 14 42 8 11 30</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\params.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 39</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 9</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 54</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 54</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\main.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 60</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 28</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 11 14 30 18 54 42 33 51 49 59 61 55 35 53 26 19 37 22 8</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 11 14 30 18 54 42 33 51 49 59 46 55 35 53 26 19 37 22 8</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>[ROOT_NODE]</name>
+            <outputs>
+                <tool>
+                    <name>ULP430</name>
+                    <file> 5</file>
+                </tool>
+                <tool>
+                    <name>XLINK</name>
+                    <file> 16 20</file>
+                </tool>
+            </outputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\UCS.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 12</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 41</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 11 14 30 22</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 11 14 30 22</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\Debug\Exe\CSSBV1.0.d43</name>
+            <outputs>
+                <tool>
+                    <name>XLINK</name>
+                    <file> 20</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>XLINK</name>
+                    <file> 63 62 10 31 60 39 24 27 12 64</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\TimerA0.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 27</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 58</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 11 14 30 18 54 37</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 11 14 30 18 54 37</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\RS485.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 52</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 25</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 11 14 30</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 11 14 30</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\Debug\Exe\CSSBV1.0.txt</name>
+            <inputs>
+                <tool>
+                    <name>XLINK</name>
+                    <file> 44 56 24 27 12 10 31 60 39 7</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\TDC-GP21.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 47</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 34</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 11 14 30 48 54 42 33 51 49 59 46 55 35 53 26 19</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 11 14 30 48 54 42 33 51 49 59 46 55 35 53 26 19</file>
+                </tool>
+            </inputs>
+        </file>
+        <file>
+            <name>$PROJ_DIR$\TimerB0.c</name>
+            <outputs>
+                <tool>
+                    <name>ICC430</name>
+                    <file> 21</file>
+                </tool>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 13</file>
+                </tool>
+            </outputs>
+            <inputs>
+                <tool>
+                    <name>BICOMP</name>
+                    <file> 57 14 30 42 54 38</file>
+                </tool>
+            </inputs>
+        </file>
+    </configuration>
+    <configuration>
+        <name>Release</name>
+        <outputs />
+        <forcedrebuild>
+            <name>[MULTI_TOOL]</name>
+            <tool>XLINK</tool>
+        </forcedrebuild>
+    </configuration>
+</project>

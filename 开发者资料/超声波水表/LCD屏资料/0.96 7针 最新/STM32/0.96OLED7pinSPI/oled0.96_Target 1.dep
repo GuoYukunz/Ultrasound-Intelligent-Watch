@@ -1,0 +1,2 @@
+Dependencies for Project 'oled0.96', Target 'Target 1': (DO NOT MODIFY !)
+F (.\0.96OLED7PINSPI.C)(0x5D8189A6)(-c --cpu Cortex-M3 -g -O0 --apcs=interwork -I J:\Keil\ARM\include-I e:\Keil\ARM\RV31\INC-I e:\Keil\ARM\CMSIS\Include-I e:\Keil\ARM\Inc\ST\STM32F10x-o .\0.96oled7pinspi.o --omf_browse .\0.96oled7pinspi.crf --depend .\0.96oled7pinspi.d)

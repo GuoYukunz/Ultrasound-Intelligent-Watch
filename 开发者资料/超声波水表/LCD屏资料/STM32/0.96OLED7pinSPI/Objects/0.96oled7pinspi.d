@@ -1,0 +1,10 @@
+.\objects\0.96oled7pinspi.o: 0.96OLED7PINSPI.C
+.\objects\0.96oled7pinspi.o: stm32f10x.h
+.\objects\0.96oled7pinspi.o: J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\core_cm3.h
+.\objects\0.96oled7pinspi.o: J:\keil5\ARM\ARMCC\Bin\..\include\stdint.h
+.\objects\0.96oled7pinspi.o: J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\cmsis_version.h
+.\objects\0.96oled7pinspi.o: J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\cmsis_compiler.h
+.\objects\0.96oled7pinspi.o: J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\cmsis_armcc.h
+.\objects\0.96oled7pinspi.o: J:\keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.3.0\Device\Include\system_stm32f10x.h
+.\objects\0.96oled7pinspi.o: .\STM32F10x_FWLib\inc\stm32f10x_conf.h
+.\objects\0.96oled7pinspi.o: ..\ARM\RTE_Components.h

@@ -1,0 +1,6 @@
+--cpu Cortex-M3
+".\0.96oled7pinspi.o"
+--strict --scatter ".\oled0.sct"
+--summary_stderr --info summarysizes --map --xref --callgraph --symbols
+--info sizes --info totals --info unused --info veneers
+--list ".\oled0.map" -o .\oled0.96

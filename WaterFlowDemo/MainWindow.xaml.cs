@@ -18,7 +18,7 @@ namespace WaterFlowDemo
     public partial class MainWindow : Window
     {
         private const int RawLineLimit = 200;
-        private const string RecordHeader = "时间,序号,Tf(us),Tr(us),dT(ns),v(m/s),水温(C),温度raw,DTOF(ps),实测声速(m/s),理论声速(m/s),L(mm),角度(deg),d(us),内径(mm),流量(m3/h),零点(ns)";
+        private const string RecordHeader = "时间,序号,Tf(us),Tr(us),dT(ns),v(m/s),水温(C),温度raw,DTOF(ps),实测声速(m/s),理论声速(m/s),L(mm),角度(deg),内径(mm),流量(m3/h),零点(ns)";
         private static readonly CultureInfo Invariant = CultureInfo.InvariantCulture;
 
         private sealed class MeasureRecord
@@ -62,6 +62,7 @@ namespace WaterFlowDemo
         private SonarFrame _pendingFrame;
         private int _frameCount;
         private int _invalidCount;
+        private int _rejectCount;
         private int _lineCount;
         private DateTime _lastFrameAt = DateTime.MinValue;
         private bool _statusLocked;
@@ -88,6 +89,11 @@ namespace WaterFlowDemo
         public MainWindow()
         {
             InitializeComponent();
+            ClampToWorkArea();
+            if (PageScroll != null)
+            {
+                PageScroll.SizeChanged += PageScroll_SizeChanged;
+            }
 
             _uiTimer = new DispatcherTimer();
             _uiTimer.Interval = TimeSpan.FromMilliseconds(120);
@@ -110,6 +116,94 @@ namespace WaterFlowDemo
 
             Loaded += MainWindow_Loaded;
             Closing += MainWindow_Closing;
+            LayoutUpdated += MainWindow_LayoutUpdated;
+        }
+
+        private void ClampToWorkArea()
+        {
+            Rect area = SystemParameters.WorkArea;
+            double maxWidth = Math.Max(MinWidth, area.Width - 16);
+            double maxHeight = Math.Max(MinHeight, area.Height - 16);
+            if (Width > maxWidth)
+            {
+                Width = maxWidth;
+            }
+            if (Height > maxHeight)
+            {
+                Height = maxHeight;
+            }
+        }
+
+        private void SyncPageHeight()
+        {
+            if (PageScroll == null || PageMonitor == null)
+            {
+                return;
+            }
+            double available = PageScroll.ActualHeight;
+            if (available <= 0)
+            {
+                available = PageScroll.ViewportHeight;
+            }
+            ApplyPageHeight(available);
+        }
+
+        private void ApplyPageHeight(double available)
+        {
+            if (PageMonitor == null || available <= 0)
+            {
+                return;
+            }
+            double target = available - 2;
+            if (PageHost != null)
+            {
+                Thickness margin = PageHost.Margin;
+                target -= margin.Top + margin.Bottom;
+            }
+            if (target < 0)
+            {
+                target = 0;
+            }
+            if (double.IsNaN(PageMonitor.Height) || Math.Abs(PageMonitor.Height - target) > 0.5)
+            {
+                PageMonitor.Height = target;
+            }
+        }
+
+        private void PageScroll_SizeChanged(object sender, SizeChangedEventArgs e)
+        {
+            // 用事件里的新尺寸，ViewportHeight 在布局过程中可能还是上一次的旧值
+            ApplyPageHeight(e.NewSize.Height);
+            Dispatcher.BeginInvoke(DispatcherPriority.Loaded, new Action(SyncPageHeight));
+        }
+
+        private void MainWindow_LayoutUpdated(object sender, EventArgs e)
+        {
+            // 窗口/滚动条任何一次布局结束后再核对一次，避免放大后又缩小时卡在旧高度
+            SyncPageHeight();
+        }
+
+        private void PageScroll_RequestBringIntoView(object sender, RequestBringIntoViewEventArgs e)
+        {
+            // 点按钮/按 Tab 时 WPF 会把获得焦点的控件“滚动到可见”，哪怕它本来就在屏幕上，
+            // 页面就会轻微上下跳。控件已经完整可见时直接吃掉这个请求。
+            FrameworkElement element = e.TargetObject as FrameworkElement;
+            if (element == null || PageScroll == null)
+            {
+                return;
+            }
+            try
+            {
+                Rect bounds = element.TransformToAncestor(PageScroll).TransformBounds(
+                    new Rect(0, 0, element.ActualWidth, element.ActualHeight));
+                if (bounds.Top >= 0 && bounds.Bottom <= PageScroll.ViewportHeight + 0.5)
+                {
+                    e.Handled = true;
+                }
+            }
+            catch (Exception)
+            {
+            }
         }
 
         private static Brush MakeBrush(byte red, byte green, byte blue)
@@ -164,11 +258,6 @@ namespace WaterFlowDemo
             {
                 ZeroInput.Text = zero;
             }
-            string delay;
-            if (TryGetArgument(args, "--delay", out delay))
-            {
-                DelayInput.Text = delay;
-            }
             string pipe;
             if (TryGetArgument(args, "--pipe", out pipe))
             {
@@ -184,6 +273,19 @@ namespace WaterFlowDemo
             if (TryGetArgument(args, "--page", out page))
             {
                 int.TryParse(page, NumberStyles.Integer, Invariant, out _startPage);
+            }
+
+            string widthArg;
+            double widthValue;
+            if (TryGetArgument(args, "--w", out widthArg) && double.TryParse(widthArg, NumberStyles.Float, Invariant, out widthValue) && widthValue >= 900)
+            {
+                Width = widthValue;
+            }
+            string heightArg;
+            double heightValue;
+            if (TryGetArgument(args, "--h", out heightArg) && double.TryParse(heightArg, NumberStyles.Float, Invariant, out heightValue) && heightValue >= 560)
+            {
+                Height = heightValue;
             }
 
             _screenshot = Array.IndexOf(args, "--screenshot") >= 0;
@@ -205,6 +307,7 @@ namespace WaterFlowDemo
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
         {
             RefreshPorts();
+            SyncPageHeight();
 
             if (!string.IsNullOrEmpty(_replayPath))
             {
@@ -286,7 +389,7 @@ namespace WaterFlowDemo
             else if (page == 2)
             {
                 PageTitle.Text = "原始数据";
-                PageSubtitle.Text = "串口收到的全部行，便于核对协议";
+                PageSubtitle.Text = "SONAR27 帧均值、原始时差与周期折叠诊断；逐 hit 行见下方";
             }
             else if (page == 3)
             {
@@ -296,8 +399,9 @@ namespace WaterFlowDemo
             else
             {
                 PageTitle.Text = "实时监测";
-                PageSubtitle.Text = "顺逆流传播时间 · 流速与水温";
+                PageSubtitle.Text = "顺逆流飞行时间 · 流速与水温";
             }
+            SyncPageHeight();
         }
 
         private void SetNav(Button button, bool active)
@@ -446,6 +550,7 @@ namespace WaterFlowDemo
                 _serial = link;
                 _frameCount = 0;
                 _invalidCount = 0;
+                _rejectCount = 0;
                 _lineCount = 0;
                 _lastFrameAt = DateTime.MinValue;
                 _parser = new SonarLineParser();
@@ -462,7 +567,7 @@ namespace WaterFlowDemo
                 SideModeLabel.Text = "●  串口在线";
                 StatusDot.Fill = DotOk;
                 SetSerialStatus(string.Format(Invariant, "已连接 {0} · {1} bps，等待数据…", portName, baud), false);
-                FrameStats.Text = "已解析 0 帧 · 无效 0";
+                FrameStats.Text = "已解析 0 帧 · 无效 0 · 错误 0";
                 AppendRawLine("—— 打开 " + portName + " @ " + baud + " ——");
 
                 _uiTimer.Start();
@@ -575,6 +680,19 @@ namespace WaterFlowDemo
             _lineCount++;
             AppendRawLine(line);
 
+            int diagnosticError = line.IndexOf("SONAR27_ERR,", StringComparison.OrdinalIgnoreCase);
+            if (diagnosticError >= 0)
+            {
+                string[] fields = line.Substring(diagnosticError).Split(new[] { ',' }, 4);
+                DiagStatus.Text = fields.Length >= 3 ? "27 诊断异常：" + fields[2] : "27 诊断异常";
+            }
+            if (diagnosticError >= 0 || line.IndexOf("SONAR_PTR_ERR", StringComparison.OrdinalIgnoreCase) >= 0
+                || line.IndexOf("SONAR_TDCCAL_ERR", StringComparison.OrdinalIgnoreCase) >= 0
+                || line.IndexOf("SONAR_REJECT", StringComparison.OrdinalIgnoreCase) >= 0)
+            {
+                _rejectCount++;
+            }
+
             TemperatureReading temperature;
             if (_tempParser.TryParse(line, out temperature))
             {
@@ -585,11 +703,20 @@ namespace WaterFlowDemo
             SonarParseResult result = _parser.TryParse(line, out frame);
             if (result == SonarParseResult.Frame)
             {
-                _frameCount++;
-                _lastFrameAt = DateTime.Now;
-                lock (_frameLock)
+                if (frame.IsDiagnostic)
                 {
-                    _pendingFrame = frame;
+                    _frameCount++;
+                    _lastFrameAt = DateTime.Now;
+                    ApplyDiagnosticFrame(frame);
+                }
+                else
+                {
+                    _frameCount++;
+                    _lastFrameAt = DateTime.Now;
+                    lock (_frameLock)
+                    {
+                        _pendingFrame = frame;
+                    }
                 }
             }
             else if (result == SonarParseResult.Invalid)
@@ -622,18 +749,45 @@ namespace WaterFlowDemo
                 return;
             }
 
+            if (frame.IsDiagnostic)
+            {
+                ApplyDiagnosticFrame(frame);
+                return;
+            }
+
             ForwardInput.Text = (frame.ForwardPs / 1000000.0).ToString("0.000000", Invariant);
             ReverseInput.Text = (frame.BackwardPs / 1000000.0).ToString("0.000000", Invariant);
             Calculate();
             AddRecord(frame);
         }
 
+        private void ApplyDiagnosticFrame(SonarFrame frame)
+        {
+            DiagStatus.Text = string.Format(Invariant, "27 诊断帧 {0} · {1}", frame.Sequence,
+                frame.DiagnosticUsesAbsoluteTime ? "旧协议：绝对结束时间" : "相对飞行时间");
+            DiagForward.Text = (frame.DiagnosticForwardPs / 1000000.0).ToString("0.000000", Invariant);
+            DiagBackward.Text = (frame.DiagnosticBackwardPs / 1000000.0).ToString("0.000000", Invariant);
+            DiagRawDtof.Text = (frame.RawDtofPs / 1000.0).ToString("0.000", Invariant);
+            DiagPhaseDtof.Text = (frame.PhaseDtofPs / 1000.0).ToString("0.000", Invariant);
+            DiagDetail.Text = string.Format(Invariant,
+                "起始 F/B {0:0.000000}/{1:0.000000} μs · 周期 {2:0.000} μs · 仅供诊断，不进入流量计算",
+                frame.StartForwardPs / 1000000.0, frame.StartBackwardPs / 1000000.0,
+                frame.CyclePs / 1000000.0);
+            if (!frame.DiagnosticUsesAbsoluteTime && frame.AbsoluteForwardPs.HasValue && frame.AbsoluteBackwardPs.HasValue)
+            {
+                DiagDetail.Text += string.Format(Invariant,
+                    "\n绝对结束均值 F/B {0:0.000000}/{1:0.000000} μs · 绝对时差 {2:0.000} ns",
+                    frame.AbsoluteForwardPs.Value / 1000000.0, frame.AbsoluteBackwardPs.Value / 1000000.0,
+                    (frame.AbsoluteBackwardPs.Value - frame.AbsoluteForwardPs.Value) / 1000.0);
+            }
+        }
+
         private void UpdateConnectionStatus()
         {
             if (_replayMode)
             {
-                FrameStats.Text = string.Format(Invariant, "回放 {0} 行 · 解析 {1} 帧 · 无效 {2}",
-                    _lineCount, _frameCount, _invalidCount);
+                FrameStats.Text = string.Format(Invariant, "回放 {0} 行 · 解析 {1} 帧 · 无效 {2} · 错误 {3}",
+                    _lineCount, _frameCount, _invalidCount, _rejectCount);
                 return;
             }
             if (_serial == null || !_serial.IsOpen)
@@ -645,24 +799,33 @@ namespace WaterFlowDemo
             bool warn = false;
             if (_lastFrameAt == DateTime.MinValue)
             {
-                text += " · 等待数据…";
+                if (_rejectCount > 0)
+                {
+                    text += string.Format(Invariant, " · 等待 SONAR_DATA（已收到 {0} 行错误帧）", _rejectCount);
+                    warn = true;
+                }
+                else
+                {
+                    text += " · 等待数据…";
+                }
             }
             else
             {
                 double idle = (DateTime.Now - _lastFrameAt).TotalSeconds;
                 if (idle > 3.0)
                 {
-                    text += " · 超过 3 秒无数据";
+                    text += string.Format(Invariant, " · 超过 3 秒无有效帧（错误 {0}）", _rejectCount);
                     warn = true;
                 }
                 else
                 {
-                    text += string.Format(Invariant, " · 最近 {0:0.0} s", idle);
+                    text += string.Format(Invariant, " · 最近 {0:0.0} s（错误 {1}）", idle, _rejectCount);
                 }
             }
 
             SetSerialStatus(text, warn);
-            FrameStats.Text = string.Format(Invariant, "已解析 {0} 帧 · 无效 {1}", _frameCount, _invalidCount);
+            FrameStats.Text = string.Format(Invariant, "已解析 {0} 帧 · 无效 {1} · 错误 {2}",
+                _frameCount, _invalidCount, _rejectCount);
         }
 
         // ------------------------------------------------------------------
@@ -680,8 +843,8 @@ namespace WaterFlowDemo
                 string zeroText = ZeroInput.Text == null ? "" : ZeroInput.Text.Trim();
                 double zero = zeroText.Length == 0 ? 0.0 : Read(zeroText);
 
-                string delayText = DelayInput.Text == null ? "" : DelayInput.Text.Trim();
-                double delay = delayText.Length == 0 ? 0.0 : Read(delayText);
+                /* 本版不再使用固定延时 d：Tf/Tr 已经是纯水中传播时间 */
+                double delay = 0.0;
 
                 double speed = FlowMath.VelocityMs(forward, reverse, length, angle, zero, delay);
 
@@ -692,7 +855,7 @@ namespace WaterFlowDemo
                 DirectionLabel.Text = speed > 1e-9 ? "→  正向流动" : speed < -1e-9 ? "←  反向流动" : "—  零流速";
                 GeometryLabel.Text = string.Format(Invariant, "声程 {0:g} mm   /   夹角 {1:g}°", length, angle);
                 UpdateFlow(speed);
-                UpdateTemperaturePanel(forward, reverse, length, angle, zero, delay);
+                UpdateTemperaturePanel(forward, reverse, length, angle, zero);
 
                 StatusLabel.Foreground = TextMuted;
                 if (_replayMode)
@@ -751,7 +914,7 @@ namespace WaterFlowDemo
             FlowIdLabel.Text = "（D 无效）";
             StatusLabel.Foreground = TextBad;
             StatusLabel.Text = message;
-            UpdateTemperaturePanel(double.NaN, double.NaN, double.NaN, double.NaN, 0.0, double.NaN);
+            UpdateTemperaturePanel(double.NaN, double.NaN, double.NaN, double.NaN, 0.0);
         }
 
         // ------------------------------------------------------------------
@@ -1034,7 +1197,7 @@ namespace WaterFlowDemo
         {
             double forward, reverse, length, angle, zero, delay;
             TryReadFlowInputs(out forward, out reverse, out length, out angle, out zero, out delay);
-            UpdateTemperaturePanel(forward, reverse, length, angle, zero, delay);
+            UpdateTemperaturePanel(forward, reverse, length, angle, zero);
         }
 
         private void TryReadFlowInputs(out double forward, out double reverse, out double length, out double angle, out double zero, out double delay)
@@ -1054,14 +1217,9 @@ namespace WaterFlowDemo
             {
                 zero = parsedZero;
             }
-            double parsedDelay;
-            if (TryParseDouble(DelayInput.Text, out parsedDelay))
-            {
-                delay = parsedDelay;
-            }
         }
 
-        private void UpdateTemperaturePanel(double forwardUs, double reverseUs, double lengthMm, double angleDeg, double zeroNs, double delayUs)
+        private void UpdateTemperaturePanel(double forwardUs, double reverseUs, double lengthMm, double angleDeg, double zeroNs)
         {
             double tempC = _currentTempC;
             double soundSpeed = FlowMath.IsFinite(tempC) ? WaterTemperature.SoundSpeedMs(tempC) : double.NaN;
@@ -1069,20 +1227,6 @@ namespace WaterFlowDemo
             bool hasTemp = FlowMath.IsFinite(soundSpeed) && soundSpeed > 0;
             bool hasTimes = FlowMath.IsFinite(forwardUs) && FlowMath.IsFinite(reverseUs) && forwardUs > 0 && reverseUs > 0;
             bool hasAngle = FlowMath.IsFinite(angleDeg) && angleDeg >= 0 && angleDeg < 90;
-            bool hasDelay = FlowMath.IsFinite(delayUs) && delayUs >= 0;
-
-            if (hasTimes && hasDelay && forwardUs > delayUs && reverseUs > delayUs)
-            {
-                DelayLabel.Text = string.Format(Invariant,
-                    "固定延时 d = {0:0.0} μs → Tf′ {1:0.00} μs / Tr′ {2:0.00} μs",
-                    delayUs, forwardUs - delayUs, reverseUs - delayUs);
-                DelayLabel.Foreground = TextMuted;
-            }
-            else
-            {
-                DelayLabel.Text = hasDelay ? "固定延时 d 无效：必须小于 Tf / Tr" : "固定延时 d —";
-                DelayLabel.Foreground = TextAmber;
-            }
 
             bool hasValue = FlowMath.IsFinite(tempC);
             string tempText = hasValue ? tempC.ToString("0.0", Invariant) : "—";
@@ -1106,11 +1250,11 @@ namespace WaterFlowDemo
                 SoundSpeedTValue.Text = soundSpeed.ToString("0.0", Invariant);
                 if (hasTimes)
                 {
-                    PathFromTempValue.Text = WaterTemperature.PathMm(soundSpeed, forwardUs, reverseUs, hasDelay ? delayUs : 0.0).ToString("0.0", Invariant);
+                    PathFromTempValue.Text = WaterTemperature.PathMm(soundSpeed, forwardUs, reverseUs, 0.0).ToString("0.0", Invariant);
                     if (hasAngle)
                     {
                         double velocity = WaterTemperature.VelocityMs(soundSpeed, forwardUs, reverseUs, angleDeg,
-                            FlowMath.IsFinite(zeroNs) ? zeroNs : 0.0, hasDelay ? delayUs : 0.0);
+                            FlowMath.IsFinite(zeroNs) ? zeroNs : 0.0, 0.0);
                         TempVelocityValue.Text = FlowMath.IsFinite(velocity) ? velocity.ToString("0.000", Invariant) : "—";
                     }
                     else
@@ -1134,7 +1278,7 @@ namespace WaterFlowDemo
             UpdateMeasuredSoundSpeed(forwardUs, reverseUs, lengthMm,
                 hasTemp ? soundSpeed : double.NaN,
                 hasTemp ? tempC : double.NaN,
-                hasDelay ? delayUs : 0.0);
+                0.0);
 
             double raw0, t0, raw1, t1;
             bool calibrated = TryReadCalibration(out raw0, out t0, out raw1, out t1) && Math.Abs(t1 - t0) > 0.01;
@@ -1237,7 +1381,6 @@ namespace WaterFlowDemo
             ReverseInput.Text = "68.728";
             LengthInput.Text = "62";
             AngleInput.Text = "45";
-            DelayInput.Text = "27.5";
             PipeIdInput.Text = "15";
             ZeroInput.Text = "0";
             Calculate();
@@ -1456,7 +1599,6 @@ namespace WaterFlowDemo
                 FormatRecordValue(theorySpeed, "0.0"),
                 FormatRecordValue(length, "0.0"),
                 FormatRecordValue(angle, "0.0"),
-                FormatRecordValue(delay, "0.0"),
                 FormatRecordValue(pipeId, "0.0"),
                 FormatRecordValue(flow, "0.000"),
                 FormatRecordValue(zero, "0.0")

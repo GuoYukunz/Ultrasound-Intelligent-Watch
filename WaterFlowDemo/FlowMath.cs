@@ -1,12 +1,12 @@
-﻿using System;
+using System;
 
 namespace WaterFlowDemo
 {
     /// <summary>
-    /// 时差法超声流量公式，已按 LS1D 问题跟踪表 #3 扣除固定延时 d：
-    ///   Tf' = Tf − d, Tr' = Tr − d
-    ///   v = L / (2·cosθ) · (1/Tf' − 1/Tr')
-    /// 内部用 ΔT = (Tr − Tf) − 零点 再除以 Tf'·Tr'，数值更稳。
+    /// 时差法超声流量公式（本版不再使用固定延时 d）：
+    ///   v = L / (2·cosθ) · (1/Tf − 1/Tr)
+    /// 内部用 ΔT = (Tr − Tf) − 零点 再除以 Tf·Tr，数值更稳。
+    /// 零点由用户在静水时自己测（界面“零点 ΔT0 / ns”）。
     /// </summary>
     public static class FlowMath
     {
@@ -23,7 +23,7 @@ namespace WaterFlowDemo
         /// <param name="lengthMm">有效声程 L，毫米</param>
         /// <param name="angleDeg">声路与水流夹角 θ，度（0 ≤ θ &lt; 90）</param>
         /// <param name="zeroNs">零点偏置，纳秒（静止水时测得的 ΔT）</param>
-        /// <param name="delayUs">固定延时 d，微秒（电路 + 换能器延时，从两个飞行时间里扣掉）</param>
+        /// <param name="delayUs">保留参数；本版 App 固定传 0（不再使用固定延时）</param>
         public static double VelocityMs(double forwardUs, double reverseUs, double lengthMm, double angleDeg, double zeroNs, double delayUs)
         {
             if (!IsFinite(forwardUs) || !IsFinite(reverseUs) || !IsFinite(lengthMm) || !IsFinite(angleDeg)
@@ -31,14 +31,14 @@ namespace WaterFlowDemo
                 || forwardUs <= 0 || reverseUs <= 0 || lengthMm <= 0 || angleDeg < 0 || angleDeg >= 90
                 || delayUs < 0)
             {
-                throw new ArgumentException("时间和声程须大于 0，夹角须在 0°（含）至 90°（不含）之间，固定延时不能为负。");
+                throw new ArgumentException("时间和声程须大于 0，夹角须在 0°（含）至 90°（不含）之间。");
             }
 
             double forwardAcoustic = forwardUs - delayUs;
             double reverseAcoustic = reverseUs - delayUs;
             if (forwardAcoustic <= 0 || reverseAcoustic <= 0)
             {
-                throw new ArgumentException("扣除固定延时后飞行时间必须大于 0，请检查 d 或 Tf/Tr。");
+                throw new ArgumentException("飞行时间必须大于 0，请检查 Tf/Tr。");
             }
 
             double deltaUs = (reverseUs - forwardUs) - zeroNs / 1000.0;

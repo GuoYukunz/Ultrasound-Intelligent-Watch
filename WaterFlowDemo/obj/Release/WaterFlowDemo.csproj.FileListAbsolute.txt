@@ -1,0 +1,17 @@
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Release\WaterFlowDemo.exe
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Release\WaterFlowDemo.pdb
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Release\mscorlib.dll
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Release\zh-Hans\mscorlib.resources.dll
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Release\normidna.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Release\normnfc.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Release\normnfd.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Release\normnfkc.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Release\normnfkd.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Release\WaterFlowDemo.csprojResolveAssemblyReference.cache
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Release\MainWindow.baml
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Release\MainWindow.g.cs
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Release\App.g.cs
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Release\WaterFlowDemo_MarkupCompile.cache
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Release\WaterFlowDemo.g.resources
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Release\WaterFlowDemo.exe
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Release\WaterFlowDemo.pdb

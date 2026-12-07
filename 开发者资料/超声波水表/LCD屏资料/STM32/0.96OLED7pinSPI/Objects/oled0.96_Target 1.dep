@@ -1,0 +1,22 @@
+Dependencies for Project 'oled0.96', Target 'Target 1': (DO NOT MODIFY !)
+F (.\0.96OLED7PINSPI.C)(0x5D846203)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\STM32F10x_FWLib\inc -I J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include -I J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\Device\ARM\ARMCM3\Include -I J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\Device\ARM\ARMCM1\Include -I ..\ARM-I.\RTE\_Target_1-IJ:\keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.3.0\Device\Include-IJ:\keil5\ARM\CMSIS\Include-D__UVISION_VERSION="526" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o .\objects\0.96oled7pinspi.o --omf_browse .\objects\0.96oled7pinspi.crf --depend .\objects\0.96oled7pinspi.d)
+I (stm32f10x.h)(0x4F1E2E3C)
+I (J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\core_cm3.h)(0x5B617084)
+I (J:\keil5\ARM\ARMCC\include\stdint.h)(0x599EDB3E)
+I (J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\cmsis_version.h)(0x5B1F3E94)
+I (J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\cmsis_compiler.h)(0x5B5843C6)
+I (J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\cmsis_armcc.h)(0x5B617084)
+I (J:\keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.3.0\Device\Include\system_stm32f10x.h)(0x5825386C)
+I (.\STM32F10x_FWLib\inc\stm32f10x_conf.h)(0x560DD89A)
+I (..\ARM\RTE_Components.h)(0x5B2C6E98)
+F (.\system_stm32f10x.c)(0x4CBC5B58)(--c99 --gnu -c --cpu Cortex-M3 -g -O0 --apcs=interwork --split_sections -I .\STM32F10x_FWLib\inc -I J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include -I J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\Device\ARM\ARMCM3\Include -I J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\Device\ARM\ARMCM1\Include -I ..\ARM-I.\RTE\_Target_1-IJ:\keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.3.0\Device\Include-IJ:\keil5\ARM\CMSIS\Include-D__UVISION_VERSION="526" -DSTM32F10X_MD -DUSE_STDPERIPH_DRIVER-o .\objects\system_stm32f10x.o --omf_browse .\objects\system_stm32f10x.crf --depend .\objects\system_stm32f10x.d)
+I (stm32f10x.h)(0x4F1E2E3C)
+I (J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\core_cm3.h)(0x5B617084)
+I (J:\keil5\ARM\ARMCC\include\stdint.h)(0x599EDB3E)
+I (J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\cmsis_version.h)(0x5B1F3E94)
+I (J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\cmsis_compiler.h)(0x5B5843C6)
+I (J:\keil5\ARM\PACK\ARM\CMSIS\5.4.0\CMSIS\Include\cmsis_armcc.h)(0x5B617084)
+I (J:\keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.3.0\Device\Include\system_stm32f10x.h)(0x5825386C)
+I (.\STM32F10x_FWLib\inc\stm32f10x_conf.h)(0x560DD89A)
+I (..\ARM\RTE_Components.h)(0x5B2C6E98)
+F (.\startup_stm32f10x_md.s)(0x5825386C)(--cpu Cortex-M3 -g --apcs=interwork -I.\RTE\_Target_1-IJ:\keil5\ARM\PACK\Keil\STM32F1xx_DFP\2.3.0\Device\Include-IJ:\keil5\ARM\CMSIS\Include--pd "__UVISION_VERSION SETA 526" --pd "STM32F10X_MD SETA 1"--list .\listings\startup_stm32f10x_md.lst --xref -o .\objects\startup_stm32f10x_md.o --depend .\objects\startup_stm32f10x_md.d)

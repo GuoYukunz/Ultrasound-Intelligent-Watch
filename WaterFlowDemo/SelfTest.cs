@@ -84,6 +84,70 @@ namespace WaterFlowDemo
             result = new SonarLineParser().TryParse("SONAR_DATA,2,0,0,0", out frame);
             Check("全 0 数据判为无效", result == SonarParseResult.Invalid);
 
+            SonarLineParser diagnostic = new SonarLineParser();
+            result = diagnostic.TryParse("[12:00:00]SONAR27_CALC,200,73200000,74300000,4294844211,4294844266,1100000,136000,964000", out frame);
+            Check("SONAR27_CALC 诊断行解析且保留相位字段",
+                result == SonarParseResult.Frame && frame.IsDiagnostic && frame.Sequence == 200
+                && frame.ForwardPs == 73200000 && frame.BackwardPs == 74300000
+                && frame.RawDtofPs == 1100000 && frame.PhaseDtofPs == 136000
+                && frame.CyclePs == 964000 && frame.DiagnosticUsesAbsoluteTime
+                && frame.StartForwardPs == -123085 && frame.StartBackwardPs == -123030);
+            result = diagnostic.TryParse("SONAR27_CALC,200,73200000,74300000,4294844211,4294844266,1100000,136000,964000", out frame);
+            Check("重复诊断帧按序号去重", result == SonarParseResult.Duplicate);
+            result = new SonarLineParser().TryParse("SONAR27_CALC,201,73200000,74300000,1,2,1100000,136000,0", out frame);
+            Check("诊断周期为零时拒绝帧", result == SonarParseResult.Invalid);
+
+            SonarLineParser hitParser = new SonarLineParser();
+            string[] sample = new string[]
+            {
+                "SONAR27,320,F,3,74714193,74519178,71067024,4294719326,71314992,7975798,50531340",
+                "SONAR27,320,F,4,75895918,75572439,72071496,4294719326,72319464,7975798,50531340",
+                "SONAR27,320,F,5,76944507,76620224,73070736,4294719326,73318712,7975798,50531340",
+                "SONAR27,320,F,6,77993117,77666731,74068760,4294719326,74316736,7975798,50531340",
+                "SONAR27,320,F,7,79041706,78714516,75068008,4294719326,75315976,7975798,50531340",
+                "SONAR27,320,F,8,79957065,79762545,76067488,4294719326,76315464,7975798,50531340",
+                "SONAR27,320,B,3,74978239,74665584,71206648,4294719326,71454624,7975798,50531340",
+                "SONAR27,320,B,4,76026762,75717385,72209728,4294719326,72457696,7975798,50531340",
+                "SONAR27,320,B,5,77075295,76768578,73212216,4294719326,73460192,7975798,50531340",
+                "SONAR27,320,B,6,78123942,77812833,74208096,4294719326,74456072,7975798,50531340",
+                "SONAR27,320,B,7,79172640,78853986,75201016,4294719326,75448992,7975798,50531340",
+                "SONAR27,320,B,8,80221138,79907308,76205552,4294719326,76453512,7975798,50531340"
+            };
+            for (int i = 0; i < sample.Length - 1; i++) result = hitParser.TryParse(sample[i], out frame);
+            result = hitParser.TryParse(sample[sample.Length - 1], out frame);
+            Check("SONAR27 hit 3–8 双向齐备后自动计算帧且读取正确的起点列",
+                result == SonarParseResult.Frame && frame.IsDiagnostic && frame.Sequence == 320
+                && frame.ForwardPs == 73816890 && frame.BackwardPs == 73955181
+                && frame.StartForwardPs == -247970 && frame.StartBackwardPs == -247970
+                && frame.RawDtofPs == 138291 && frame.PhaseDtofPs == 138291);
+            result = hitParser.TryParse("SONAR27,320,B,9,0,0,0,-247970,77000000,1,50531340", out frame);
+            Check("从 hit 重建后，余下 hit 不再出帧", result == SonarParseResult.Duplicate && frame == null);
+
+            const string calc = "SONAR27_CALC,320,73816890,73955181,-247970,-100000,138291,138291,964000,73568920,73855181,286261";
+            result = hitParser.TryParse(calc, out frame);
+            Check("已按 hit 重建的序号不被迟到的 CALC 重复计数", result == SonarParseResult.Duplicate);
+            SonarLineParser calcFirst = new SonarLineParser();
+            result = calcFirst.TryParse(calc, out frame);
+            Check("新诊断帧的两个时差口径分开，允许负起始偏移",
+                result == SonarParseResult.Frame && !frame.DiagnosticUsesAbsoluteTime
+                && frame.RawDtofPs == 138291 && frame.StartForwardPs == -247970
+                && frame.AbsoluteBackwardPs - frame.AbsoluteForwardPs == 286261);
+            int extraFrames = 0;
+            foreach (string hitLine in sample)
+                if (calcFirst.TryParse(hitLine, out frame) == SonarParseResult.Frame) extraFrames++;
+            Check("先到 CALC 后，同序号的逐 hit 都不会覆盖诊断帧", extraFrames == 0);
+            result = calcFirst.TryParse("[12:00:00]SONAR27_BOOT", out frame);
+            result = calcFirst.TryParse(calc.Replace(",320,", ",1,"), out frame);
+            Check("板子重启后接受重新从 1 开始的序号", result == SonarParseResult.Frame && frame.Sequence == 1);
+            result = calcFirst.TryParse("SONAR27_ERR,2,PTR,resptr=0x8103000c", out frame);
+            Check("SONAR27 错误行不会混入飞行时间帧", result == SonarParseResult.None);
+            result = new SonarLineParser().TryParse(calc.Replace(",286261", ",138291"), out frame);
+            Check("拒绝两个时差口径不一致的 CALC 行", result == SonarParseResult.Invalid);
+            result = new SonarLineParser().TryParse("SONAR27,321,B,3,0,0,0,-100000,-1,1,50531340", out frame);
+            Check("无效的中间 hit 不参与重建", result == SonarParseResult.Invalid);
+            result = new SonarLineParser().TryParse("SONAR27,321,B,2,0,0,0,-100000,-1,1,50531340", out frame);
+            Check("无效的边缘 hit 正常丢弃", result == SonarParseResult.None);
+
             result = new SonarLineParser().TryParse("PTR=8103000c T0=1 hitF=12 hitB=0 stF=3 stB=129", out frame);
             Check("调试噪声行被忽略", result == SonarParseResult.None);
         }

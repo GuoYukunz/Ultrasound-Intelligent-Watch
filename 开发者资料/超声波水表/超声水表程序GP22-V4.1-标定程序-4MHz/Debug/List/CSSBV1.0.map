@@ -1,0 +1,1810 @@
+################################################################################
+#                                                                              #
+#      IAR Universal Linker V6.4.6.89                                          #
+#                                                                              #
+#           Link time     =  25/Mar/2024  11:51:36                             #
+#           Target CPU    =  MSP430                                            #
+#           List file     =  D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\List\CSS #
+#                            BV1.0.map                                         #
+#           Output file 1 =  D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Exe\CSSB #
+#                            V1.0.d43                                          #
+#                            Format: ubrof10                                   #
+#                            UBROF version 10.0.6                              #
+#                            Using library modules for C-SPY (-rt)             #
+#           Command line  =  -f C:\Users\33782\AppData\Local\Temp\EW1BF3.tmp   #
+#                            (D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\ #
+#                            ³¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\fun #
+#                            ctions.r43                                        #
+#                            D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\lcd. #
+#                            r43                                               #
+#                            D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\main #
+#                            .r43                                              #
+#                            D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\para #
+#                            ms.r43                                            #
+#                            D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\TDC- #
+#                            GP22.r43                                          #
+#                            D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\Time #
+#                            rA0.r43                                           #
+#                            D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\UCS. #
+#                            r43                                               #
+#                            -o                                                #
+#                            D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Exe\CSSB #
+#                            V1.0.d43                                          #
+#                            -l                                                #
+#                            D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³ #
+#                            ¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\List\CSS #
+#                            BV1.0.map                                         #
+#                            -xms -ID:\software\IAR\430\LIB\ -f                #
+#                            D:\software\IAR\430\config\linker\lnk430f5438a.xc #
+#                            l                                                 #
+#                            (-cmsp430 -D?CPU30_OFFSET=2 -QCODE_I=CODE_ID      #
+#                            -QTLS16_I=TLS16_ID -D__iar_HWMUL=4C0              #
+#                            -Z(CONST)INFO=1800-19FF                           #
+#                            -Z(CONST)INFOA=1980-19FF                          #
+#                            -Z(CONST)INFOB=1900-197F                          #
+#                            -Z(CONST)INFOC=1880-18FF                          #
+#                            -Z(CONST)INFOD=1800-187F                          #
+#                            -Z(DATA)DATA16_I,DATA16_Z,DATA16_N,TLS16_I=1C00-5 #
+#                            BFF                                               #
+#                            -Z(DATA)DATA16_HEAP+_DATA16_HEAP_SIZE             #
+#                            -Z(DATA)CODE_I                                    #
+#                            -Z(DATA)DATA20_I,DATA20_Z,DATA20_N,DATA20_HEAP+_D #
+#                            ATA20_HEAP_SIZE                                   #
+#                            -Z(DATA)CSTACK+_STACK_SIZE#                       #
+#                            -Z(CONST)DATA16_C,DATA16_ID,TLS16_ID,DIFUNCT,CHEC #
+#                            KSUM=5C00-FF7F                                    #
+#                            -Z(CODE)CSTART,ISR_CODE,CODE16=5C00-FF7F          #
+#                            -P(CODE)CODE=5C00-FF7F,10000-45BFF                #
+#                            -Z(CONST)DATA20_C,DATA20_ID,CODE_ID=5C00-FF7F,100 #
+#                            40-45BFF                                          #
+#                            -Z(CODE)INTVEC=FF80-FFFF                          #
+#                            -Z(CODE)RESET=FFFE-FFFF) -f                       #
+#                            D:\software\IAR\430\config\linker\multiplier32.xc #
+#                            l                                                 #
+#                            (-e?Mul8Hw=?Mul8 -e?Mul16Hw=?Mul16                #
+#                            -e?Mul16to32uHw=?Mul16to32u                       #
+#                            -e?Mul16to32sHw=?Mul16to32s -e?Mul32Hw32=?Mul32   #
+#                            -e?Mul64Hw32=_Mul64i                              #
+#                            -e?Mul32u32uto64iHw32=_Mul32u32uto64i             #
+#                            -e?Mul32fHw32=_Mul32f                             #
+#                            -e_Mul64fHw32Ptr=_Mul64fPtr) -D_STACK_SIZE=A0     #
+#                            -rt D:\software\IAR\430\lib\dlib\dl430xllfn.r43   #
+#                            -e_PrintfFull=_Printf -e_ScanfFull=_Scanf         #
+#                            -D_DATA16_HEAP_SIZE=A0 -s __program_start         #
+#                            -D_DATA20_HEAP_SIZE=50)                           #
+#                                                                              #
+#                           Copyright (C) 1987-2016 IAR Systems AB.            #
+################################################################################
+
+
+
+
+
+                ****************************************
+                *                                      *
+                *           CROSS REFERENCE            *
+                *                                      *
+                ****************************************
+
+       Program entry at :           5C00  Relocatable, from module : ?cstart
+
+
+
+
+                ****************************************
+                *                                      *
+                *            RUNTIME MODEL             *
+                *                                      *
+                ****************************************
+
+  __Heap_Handler             = Basic
+  __SystemLibrary            = DLib
+  __code_model               = large
+  __core                     = 430X
+  __data_model               = large
+  __dlib_file_descriptor     = 0
+  __dlib_full_locale_support = 0
+  __double_size              = 32
+  __pic                      = no
+  __reg_r4                   = free
+  __reg_r5                   = free
+  __rt_version               = 3
+
+                ****************************************
+                *                                      *
+                *    AUTOMATIC SYMBOL REDIRECTIONS     *
+                *                                      *
+                ****************************************
+
+                  There are no automatic symbol redirections.
+
+
+
+                ****************************************
+                *                                      *
+                *              MODULE MAP              *
+                *                                      *
+                ****************************************
+
+
+  DEFINED ABSOLUTE ENTRIES
+    *************************************************************************
+
+  DEFINED ABSOLUTE ENTRIES
+  PROGRAM MODULE, NAME : ?ABS_ENTRY_MOD
+
+Absolute parts
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _DATA20_HEAP_SIZE       0050 
+           _DATA16_HEAP_SIZE       00A0 
+           _STACK_SIZE             00A0 
+           __iar_HWMUL             04C0            ?Mul32Hw32 (?Mul32Hw32)
+                                                   ?Mul32fHw32 (?Mul32fHw32)
+                                                   AmrTimerIntProcess (TDC-GP22)
+                                                   CalcVolume (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+           ?CPU30_OFFSET           0002 
+    *************************************************************************
+
+  FILE NAME : D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\functions.r43
+  PROGRAM MODULE, NAME : functions
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 7324 - 7495 (0x172 bytes), align: 1
+  Segment part 3.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           dotHextoDotDec          7324            calibrateResonator (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+               calls direct
+               CSTACK = 00000000 ( 00000028 )
+
+    *************************************************************************
+
+  FILE NAME : D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\lcd.r43
+  PROGRAM MODULE, NAME : lcd
+
+  SEGMENTS IN THE MODULE
+  ======================
+DATA16_AN
+  Relative segment, address: 0222 - 0223 (0x2 bytes), align: 0
+  Segment part 1. ROOT        Intra module refs:   Display_Battery_Icon
+                                                   Display_Cum_Icon
+                                                   Display_Magnetic_Icon
+                                                   Display_TOFPs_Icon
+                                                   Display_Tof_Icon
+                                                   Display_VmL_Icon
+                                                   Display_up_Icon
+                                                   InitLCD
+                                                   ResetLCD
+                                                   Write_LCD_COM
+                                                   Write_LCD_DATA
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PBOUT_L              0222 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PBOUT                   0222 
+           PBOUT_H                 0223 
+           PBOUT_L                 0222 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0224 - 0225 (0x2 bytes), align: 0
+  Segment part 2. ROOT        Intra module refs:   InitLCD
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PBDIR_L              0224 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PBDIR                   0224 
+           PBDIR_H                 0225 
+           PBDIR_L                 0224 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 87E2 - 87F1 (0x10 bytes), align: 0
+  Segment part 4.             Intra module refs:   Display_Battery_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_battery0_icon   87E2 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 87F2 - 8801 (0x10 bytes), align: 0
+  Segment part 5.             Intra module refs:   Display_Battery_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_battery1_icon   87F2 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8802 - 8811 (0x10 bytes), align: 0
+  Segment part 6.             Intra module refs:   Display_Battery_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_battery2_icon   8802 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8812 - 8821 (0x10 bytes), align: 0
+  Segment part 7.             Intra module refs:   Display_Battery_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_battery3_icon   8812 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8822 - 8831 (0x10 bytes), align: 0
+  Segment part 8.             Intra module refs:   Display_Battery_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_battery4_icon   8822 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8832 - 8841 (0x10 bytes), align: 0
+  Segment part 9.             Intra module refs:   Display_Battery_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_battery5_icon   8832 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8842 - 8851 (0x10 bytes), align: 0
+  Segment part 10.            Intra module refs:   Display_Magnetic_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_magnetic_icon   8842 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8852 - 8861 (0x10 bytes), align: 0
+  Segment part 11.            Intra module refs:   Display_VmL_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_acii_V_icon     8852 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8862 - 8871 (0x10 bytes), align: 0
+  Segment part 12.            Intra module refs:   Display_TOFPs_Icon
+                                                   Display_VmL_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_acii_maohao_icon
+                                   8862 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8872 - 8881 (0x10 bytes), align: 0
+  Segment part 13.            Intra module refs:   Display_TOFPs_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_acii_T_icon     8872 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8882 - 8891 (0x10 bytes), align: 0
+  Segment part 14.            Intra module refs:   Display_TOFPs_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_acii_O_icon     8882 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8892 - 88A1 (0x10 bytes), align: 0
+  Segment part 15.            Intra module refs:   Display_TOFPs_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_acii_F_icon     8892 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 88A2 - 88B1 (0x10 bytes), align: 0
+  Segment part 17.            Intra module refs:   Display_TOFPs_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_acii_s_icon     88A2 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 88B2 - 88C1 (0x10 bytes), align: 0
+  Segment part 18.            Intra module refs:   Display_VmL_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_acii_m_icon     88B2 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 88C2 - 88D1 (0x10 bytes), align: 0
+  Segment part 19.            Intra module refs:   Display_VmL_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_acii_L_icon     88C2 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 88D2 - 88E1 (0x10 bytes), align: 0
+  Segment part 20.            Intra module refs:   Display_TOFPs_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_acii_p_icon     88D2 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 88E2 - 88F1 (0x10 bytes), align: 0
+  Segment part 21.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber0_icon
+                                   88E2 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 88F2 - 8901 (0x10 bytes), align: 0
+  Segment part 22.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber1_icon
+                                   88F2 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8902 - 8911 (0x10 bytes), align: 0
+  Segment part 23.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber2_icon
+                                   8902 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8912 - 8921 (0x10 bytes), align: 0
+  Segment part 24.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber3_icon
+                                   8912 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8922 - 8931 (0x10 bytes), align: 0
+  Segment part 25.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber4_icon
+                                   8922 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8932 - 8941 (0x10 bytes), align: 0
+  Segment part 26.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber5_icon
+                                   8932 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8942 - 8951 (0x10 bytes), align: 0
+  Segment part 27.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber6_icon
+                                   8942 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8952 - 8961 (0x10 bytes), align: 0
+  Segment part 28.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber7_icon
+                                   8952 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8962 - 8971 (0x10 bytes), align: 0
+  Segment part 29.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber8_icon
+                                   8962 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8972 - 8981 (0x10 bytes), align: 0
+  Segment part 30.            Intra module refs:   Display_Switch_DateNumber
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_datenumber9_icon
+                                   8972 
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 8982 - 89A1 (0x20 bytes), align: 0
+  Segment part 31.            Intra module refs:   Display_up_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           graphic_up_icon         8982 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 8358 - 839F (0x48 bytes), align: 1
+  Segment part 47.            Intra module refs:   InitLCD
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ResetLCD                8358 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 8458 - 848F (0x38 bytes), align: 1
+  Segment part 34.            Intra module refs:   Column_set
+                                                   Display_Battery_Icon
+                                                   Display_Cum_Icon
+                                                   Display_Magnetic_Icon
+                                                   Display_TOFPs_Icon
+                                                   Display_Tof_Icon
+                                                   Display_VmL_Icon
+                                                   Display_up_Icon
+                                                   InitLCD
+                                                   Page_set
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Write_LCD_COM           8458 
+               CSTACK = 00000000 ( 00000004 )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 8420 - 8457 (0x38 bytes), align: 1
+  Segment part 32.            Intra module refs:   ClearLCD
+                                                   Display_Battery_Icon
+                                                   Display_Cum_Icon
+                                                   Display_Magnetic_Icon
+                                                   Display_Switch_DateNumber
+                                                   Display_TOFPs_Icon
+                                                   Display_Tof_Icon
+                                                   Display_VmL_Icon
+                                                   Display_up_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Write_LCD_DATA          8420 
+               CSTACK = 00000000 ( 00000004 )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 873E - 8757 (0x1a bytes), align: 1
+  Segment part 44.            Intra module refs:   ClearLCD
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Column_set              873E 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 87C4 - 87CB (0x8 bytes), align: 1
+  Segment part 45.            Intra module refs:   ClearLCD
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Page_set                87C4 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 852E - 855D (0x30 bytes), align: 1
+  Segment part 46.            Intra module refs:   InitLCD
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ClearLCD                852E 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 799A - 7AB1 (0x118 bytes), align: 1
+  Segment part 48.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           InitLCD                 799A            main (main)
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 7BC8 - 7CBB (0xf4 bytes), align: 1
+  Segment part 39.            Intra module refs:   LCD_ReFlash
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Display_Battery_Icon    7BC8 
+               calls direct
+               CSTACK = 00000000 ( 0000000C )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 81AC - 820B (0x60 bytes), align: 1
+  Segment part 40.            Intra module refs:   LCD_ReFlash
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Display_Magnetic_Icon   81AC            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+               calls direct
+               CSTACK = 00000000 ( 0000000C )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 787E - 7999 (0x11c bytes), align: 1
+  Segment part 38.            Intra module refs:   LCD_ReFlash
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Display_VmL_Icon        787E 
+               calls direct
+               CSTACK = 00000000 ( 00000008 )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 717A - 7323 (0x1aa bytes), align: 1
+  Segment part 37.            Intra module refs:   LCD_ReFlash
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Display_TOFPs_Icon      717A 
+               calls direct
+               CSTACK = 00000000 ( 00000008 )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 6F6C - 7179 (0x20e bytes), align: 1
+  Segment part 33.            Intra module refs:   Display_Cum_Icon
+                                                   Display_Tof_Icon
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Display_Switch_DateNumber
+                                   6F6C 
+               calls direct
+               CSTACK = 00000000 ( 00000004 )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 814A - 81AB (0x62 bytes), align: 1
+  Segment part 42.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Display_up_Icon         814A            AmrTimerIntProcess (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+               calls direct
+               CSTACK = 00000000 ( 0000000C )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 5C4C - 61D5 (0x58a bytes), align: 1
+  Segment part 36.            Intra module refs:   LCD_ReFlash
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Display_Cum_Icon        5C4C            CalcVolume (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+               calls direct
+               CSTACK = 00000000 ( 00000024 )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 61D6 - 672F (0x55a bytes), align: 1
+  Segment part 35.            Intra module refs:   LCD_ReFlash
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           Display_Tof_Icon        61D6            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+               calls direct
+               CSTACK = 00000000 ( 00000024 )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 85EA - 8611 (0x28 bytes), align: 1
+  Segment part 41.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           LCD_ReFlash             85EA            main (main)
+               calls direct
+               CSTACK = 00000000 ( 00000004 )
+
+    *************************************************************************
+
+  FILE NAME : D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\main.r43
+  PROGRAM MODULE, NAME : main
+
+  SEGMENTS IN THE MODULE
+  ======================
+DATA16_AN
+  Relative segment, address: 015C - 015D (0x2 bytes), align: 0
+  Segment part 1. ROOT        Intra module refs:   main
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_WDTCTL_L             015C 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           WDTCTL                  015C 
+           WDTCTL_H                015D 
+           WDTCTL_L                015C 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 8612 - 8637 (0x26 bytes), align: 1
+  Segment part 3.             Intra module refs:   main
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           MeterLoop               8612 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 86A0 - 86C1 (0x22 bytes), align: 1
+  Segment part 4.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           main                    86A0            Segment part 26 (?cstart)
+               calls direct
+
+    *************************************************************************
+
+  FILE NAME : D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\params.r43
+  PROGRAM MODULE, NAME : params
+
+  SEGMENTS IN THE MODULE
+  ======================
+DATA20_I
+  Relative segment, address: 1C00 - 1C00 (0x1 bytes), align: 0
+  Segment part 8.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_batteryLevel          1C00            LCD_ReFlash (lcd)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1D6C - 1D6C (0x1 bytes), align: 0
+  Segment part 15.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_tdcInterruptFlag      1D6C            PORT2 (TDC-GP22)
+                                                   calibrateResonator (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C02 - 1C03 (0x2 bytes), align: 1
+  Segment part 16.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_tdcStatusRegister     1C02            calibrateResonator (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C04 - 1C07 (0x4 bytes), align: 1
+  Segment part 18.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_calibrateResult       1C04            calibrateResonator (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C08 - 1C0B (0x4 bytes), align: 1
+  Segment part 19.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_calibrateCorrectionFactor
+                                   1C08            calibrateResonator (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C0C - 1C0F (0x4 bytes), align: 1
+  Segment part 35.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_timeResult3           1C0C            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C10 - 1C13 (0x4 bytes), align: 1
+  Segment part 36.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_averageTimeResultUp   1C10            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C14 - 1C17 (0x4 bytes), align: 1
+  Segment part 37.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_averageTimeResultDown
+                                   1C14            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C18 - 1C1B (0x4 bytes), align: 1
+  Segment part 38.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_PW1STValue            1C18            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C1C - 1C1F (0x4 bytes), align: 1
+  Segment part 39.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_timeOfFlight          1C1C            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C20 - 1C23 (0x4 bytes), align: 1
+  Segment part 40.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_timeOfFlight_ave      1C20            AmrTimerIntProcess (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C24 - 1C4B (0x28 bytes), align: 1
+  Segment part 41.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_timeOfFlightBuffer    1C24            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C4C - 1C4F (0x4 bytes), align: 1
+  Segment part 42.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_tofDisplay            1C4C            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C50 - 1C53 (0x4 bytes), align: 1
+  Segment part 43.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_waterLineSpeed        1C50            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C54 - 1C57 (0x4 bytes), align: 1
+  Segment part 44.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_waterSurfaceSpeed     1C54            AmrTimerIntProcess (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1D6D - 1D6D (0x1 bytes), align: 0
+  Segment part 52.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_upTimeOutFlag         1D6D            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1D6E - 1D6E (0x1 bytes), align: 0
+  Segment part 53.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_downTimeOutFlag       1D6E            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1D6F - 1D6F (0x1 bytes), align: 0
+  Segment part 58.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_valueOpenFlag         1D6F            AmrTimerIntProcess (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1D70 - 1D70 (0x1 bytes), align: 0
+  Segment part 59.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           g_valueOpenCount        1D70            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+DATA20_ID
+  Relative segment, address: 89A2 - 89A2 (0x1 bytes), align: 0
+  Segment part 9.             Intra module refs:   g_batteryLevel
+
+    *************************************************************************
+
+  FILE NAME : D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\TDC-GP22.r43
+  PROGRAM MODULE, NAME : TDC-GP22
+
+  SEGMENTS IN THE MODULE
+  ======================
+DATA16_AN
+  Relative segment, address: 0204 - 0205 (0x2 bytes), align: 0
+  Segment part 1. ROOT        Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PADIR_L              0204 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PADIR                   0204 
+           PADIR_H                 0205 
+           PADIR_L                 0204 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0218 - 0219 (0x2 bytes), align: 0
+  Segment part 2. ROOT        Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PAIES_L              0218 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PAIES                   0218 
+           PAIES_H                 0219 
+           PAIES_L                 0218 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 021A - 021B (0x2 bytes), align: 0
+  Segment part 3. ROOT        Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PAIE_L               021A 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PAIE                    021A 
+           PAIE_H                  021B 
+           PAIE_L                  021A 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 021C - 021D (0x2 bytes), align: 0
+  Segment part 4. ROOT        Intra module refs:   PORT2
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PAIFG_L              021C 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PAIFG                   021C 
+           PAIFG_H                 021D 
+           PAIFG_L                 021C 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0262 - 0263 (0x2 bytes), align: 0
+  Segment part 5. ROOT        Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PDOUT_L              0262 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PDOUT                   0262 
+           PDOUT_H                 0263 
+           PDOUT_L                 0262 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0264 - 0265 (0x2 bytes), align: 0
+  Segment part 6. ROOT        Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PDDIR_L              0264 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PDDIR                   0264 
+           PDDIR_H                 0265 
+           PDDIR_L                 0264 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0282 - 0283 (0x2 bytes), align: 0
+  Segment part 7. ROOT        Intra module refs:   calibrateResonator
+                                                   calibrateResonatorTDCGP21
+                                                   configureRegisterTDCGP21
+                                                   initMeasureTDCGP21
+                                                   initSPI
+                                                   powerOnResetTDCGP21
+                                                   readIDbytesTDCGP21
+                                                   readPW1STRegisterTDCGP22
+                                                   readRegisterTDCGP21
+                                                   readStatusRegisterTDCGP21
+                                                   resetTDCGP21
+                                                   timeFlightRestartTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PEOUT_L              0282 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PEOUT                   0282 
+           PEOUT_H                 0283 
+           PEOUT_L                 0282 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0284 - 0285 (0x2 bytes), align: 0
+  Segment part 8. ROOT        Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PEDIR_L              0284 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PEDIR                   0284 
+           PEDIR_H                 0285 
+           PEDIR_L                 0284 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 028A - 028B (0x2 bytes), align: 0
+  Segment part 9. ROOT        Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PESEL_L              028A 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PESEL                   028A 
+           PESEL_H                 028B 
+           PESEL_L                 028A 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 05C8 - 05C8 (0x1 bytes), align: 0
+  Segment part 10. ROOT       Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           UCA0MCTL                05C8 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0660 - 0661 (0x2 bytes), align: 0
+  Segment part 11. ROOT       Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_UCB2CTLW0_L          0660 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           UCB2CTLW0               0660 
+           UCB2CTLW0_H             0661 
+           UCB2CTLW0_L             0660 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0666 - 0667 (0x2 bytes), align: 0
+  Segment part 12. ROOT       Intra module refs:   initSPI
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_UCB2BRW_L            0666 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           UCB2BRW                 0666 
+           UCB2BRW_H               0667 
+           UCB2BRW_L               0666 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 066C - 066C (0x1 bytes), align: 0
+  Segment part 13. ROOT       Intra module refs:   readByteTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           UCB2RXBUF               066C 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 066E - 066E (0x1 bytes), align: 0
+  Segment part 14. ROOT       Intra module refs:   writeByteTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           UCB2TXBUF               066E 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 067C - 067D (0x2 bytes), align: 0
+  Segment part 15. ROOT       Intra module refs:   initSPI
+                                                   readByteTDCGP21
+                                                   writeByteTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_UCB2ICTL_L           067C 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           UCB2ICTL                067C 
+           UCB2ICTL_H              067D 
+           UCB2ICTL_L              067C 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 7CBC - 7D8B (0xd0 bytes), align: 1
+  Segment part 23.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           initSPI                 7CBC            main (main)
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 8794 - 87A3 (0x10 bytes), align: 1
+  Segment part 24.            Intra module refs:   readAndWriteByteTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           writeByteTDCGP21        8794 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 8784 - 8793 (0x10 bytes), align: 1
+  Segment part 25.            Intra module refs:   readAndWriteByteTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           readByteTDCGP21         8784 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 87CC - 87D3 (0x8 bytes), align: 1
+  Segment part 26.            Intra module refs:   calibrateResonatorTDCGP21
+                                                   configureRegisterTDCGP21
+                                                   initMeasureTDCGP21
+                                                   powerOnResetTDCGP21
+                                                   readIDbytesTDCGP21
+                                                   readPW1STRegisterTDCGP22
+                                                   readRegisterTDCGP21
+                                                   readStatusRegisterTDCGP21
+                                                   timeFlightRestartTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           readAndWriteByteTDCGP21
+                                   87CC 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 85BE - 85E9 (0x2c bytes), align: 1
+  Segment part 27.            Intra module refs:   initConfigureRegisterTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           resetTDCGP21            85BE 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 867E - 869F (0x22 bytes), align: 1
+  Segment part 28.            Intra module refs:   initConfigureRegisterTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           powerOnResetTDCGP21     867E 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 865C - 867D (0x22 bytes), align: 1
+  Segment part 29.            Intra module refs:   calibrateResonator
+                                                   initConfigureRegisterTDCGP21
+                                                   ultrasonicTimeOfFlightMeasure
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           initMeasureTDCGP21      865C 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 86C2 - 86E3 (0x22 bytes), align: 1
+  Segment part 30.            Intra module refs:   calibrateResonator
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           calibrateResonatorTDCGP21
+                                   86C2 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 86E4 - 8705 (0x22 bytes), align: 1
+  Segment part 32.            Intra module refs:   ultrasonicTimeOfFlightMeasure
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           timeFlightRestartTDCGP21
+                                   86E4 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 820C - 8263 (0x58 bytes), align: 1
+  Segment part 34.            Intra module refs:   initConfigureRegisterTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           configureRegisterTDCGP21
+                                   820C 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 83A0 - 83DF (0x40 bytes), align: 1
+  Segment part 35.            Intra module refs:   calibrateResonator
+                                                   ultrasonicTimeOfFlightMeasure
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           readStatusRegisterTDCGP21
+                                   83A0 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 7E3C - 7EDB (0xa0 bytes), align: 1
+  Segment part 36.            Intra module refs:   ultrasonicTimeOfFlightMeasure
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           readPW1STRegisterTDCGP22
+                                   7E3C 
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 806A - 80DB (0x72 bytes), align: 1
+  Segment part 37.            Intra module refs:   calibrateResonator
+                                                   ultrasonicTimeOfFlightMeasure
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           readRegisterTDCGP21     806A 
+               calls direct
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1D71 - 1D77 (0x7 bytes), align: 0
+  Segment part 18.            Intra module refs:   readIDbytesTDCGP21
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ID_Bytes                1D71 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 7FF4 - 8069 (0x76 bytes), align: 1
+  Segment part 38.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           readIDbytesTDCGP21      7FF4            MeterLoop (main)
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 7F6E - 7FF3 (0x86 bytes), align: 1
+  Segment part 39.            Intra module refs:   ultrasonicTimeOfFlightMeasure
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           initConfigureRegisterTDCGP21
+                                   7F6E            main (main)
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 80DC - 8149 (0x6e bytes), align: 1
+  Segment part 40.            Intra module refs:   ultrasonicTimeOfFlightMeasure
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           calibrateResonator      80DC            MeterLoop (main)
+               calls direct
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C58 - 1C6B (0x14 bytes), align: 1
+  Segment part 19.            Intra module refs:   AmrTimerIntProcess
+                                                   ultrasonicWaterMeterParamInit
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           WFMCountInfo            1C58 
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1C6C - 1D6B (0x100 bytes), align: 1
+  Segment part 20.            Intra module refs:   AmrTimerIntProcess
+                                                   CalcVolume
+                                                   ultrasonicTimeOfFlightMeasure
+                                                   ultrasonicWaterMeterParamInit
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           WfmInfo                 1C6C 
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1D78 - 1D78 (0x1 bytes), align: 0
+  Segment part 21.            Intra module refs:   ultrasonicTimeOfFlightMeasure
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           displayFre              1D78 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 6730 - 6B59 (0x42a bytes), align: 1
+  Segment part 41.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ultrasonicTimeOfFlightMeasure
+                                   6730            MeterLoop (main)
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 75FA - 774D (0x154 bytes), align: 1
+  Segment part 42.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ultrasonicWaterMeterParamInit
+                                   75FA            MeterLoop (main)
+               calls direct
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 6B5A - 6F6B (0x412 bytes), align: 1
+  Segment part 44.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           AmrTimerIntProcess      6B5A            TimerA0ISR (TimerA0)
+               calls direct
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1D79 - 1D79 (0x1 bytes), align: 0
+  Segment part 22.            Intra module refs:   AmrTimerIntProcess
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           AmrTimerIntProcess::NormalExpired
+                                   1D79 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 7D8C - 7E3B (0xb0 bytes), align: 1
+  Segment part 43.            Intra module refs:   AmrTimerIntProcess
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           CalcVolume              7D8C 
+               calls direct
+    -------------------------------------------------------------------------
+ISR_CODE
+  Relative segment, address: 5C30 - 5C41 (0x12 bytes), align: 1
+  Segment part 46.            Intra module refs:   PORT2::??INTVEC 84
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           PORT2                   5C30 
+               interrupt function
+    -------------------------------------------------------------------------
+INTVEC
+  Common segment, address: FF80 - FFD5 (0x56 bytes), align: 1
+  Segment part 16. ROOT 
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           PORT2::??INTVEC 84      FFD4 
+
+    *************************************************************************
+
+  FILE NAME : D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\TimerA0.r43
+  PROGRAM MODULE, NAME : TimerA0
+
+  SEGMENTS IN THE MODULE
+  ======================
+DATA16_AN
+  Relative segment, address: 0340 - 0341 (0x2 bytes), align: 0
+  Segment part 1. ROOT        Intra module refs:   InitTimerA0
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           TA0CTL                  0340 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0342 - 0343 (0x2 bytes), align: 0
+  Segment part 2. ROOT        Intra module refs:   InitTimerA0
+                                                   StopTimerA0
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           TA0CCTL0                0342 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0352 - 0353 (0x2 bytes), align: 0
+  Segment part 3. ROOT        Intra module refs:   InitTimerA0
+                                                   StopTimerA0
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           TA0CCR0                 0352 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 8490 - 84C5 (0x36 bytes), align: 1
+  Segment part 8.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           InitTimerA0             8490            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+               CSTACK = 00000000 ( 00000004 )
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 87B0 - 87B9 (0xa bytes), align: 1
+  Segment part 7.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           StopTimerA0             87B0            AmrTimerIntProcess (TDC-GP22)
+               CSTACK = 00000000 ( 00000004 )
+    -------------------------------------------------------------------------
+ISR_CODE
+  Relative segment, address: 5C42 - 5C4B (0xa bytes), align: 1
+  Segment part 6.             Intra module refs:   TimerA0ISR::??INTVEC 108
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           TimerA0ISR              5C42 
+               interrupt function
+               calls direct
+               CSTACK = 00000000 ( 00000014 )
+    -------------------------------------------------------------------------
+INTVEC
+  Common segment, address: FF80 - FFED (0x6e bytes), align: 1
+  Segment part 4. ROOT 
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           TimerA0ISR::??INTVEC 108
+                                   FFEC 
+
+    *************************************************************************
+
+  FILE NAME : D:\A_JOB\³¬Éù²¨\TDC\GP22³¬Éù²¨Ë®±íV3.7×ÊÁÏ-4MHz\³¬ÉùË®±í³ÌÐòGP22-V3.7-±ê¶¨³ÌÐò-4MHz\Debug\Obj\UCS.r43
+  PROGRAM MODULE, NAME : UCS
+
+  SEGMENTS IN THE MODULE
+  ======================
+DATA16_AN
+  Relative segment, address: 026A - 026B (0x2 bytes), align: 0
+  Segment part 1. ROOT        Intra module refs:   initUCS
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_PDSEL_L              026A 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           PDSEL                   026A 
+           PDSEL_H                 026B 
+           PDSEL_L                 026A 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0102 - 0103 (0x2 bytes), align: 0
+  Segment part 2. ROOT        Intra module refs:   initUCS
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_SFRIFG1_L            0102 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           SFRIFG1                 0102 
+           SFRIFG1_H               0103 
+           SFRIFG1_L               0102 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0162 - 0163 (0x2 bytes), align: 0
+  Segment part 3. ROOT        Intra module refs:   initUCS
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_UCSCTL1_L            0162 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           UCSCTL1                 0162 
+           UCSCTL1_H               0163 
+           UCSCTL1_L               0162 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0164 - 0165 (0x2 bytes), align: 0
+  Segment part 4. ROOT        Intra module refs:   initUCS
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_UCSCTL2_L            0164 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           UCSCTL2                 0164 
+           UCSCTL2_H               0165 
+           UCSCTL2_L               0164 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 0168 - 0169 (0x2 bytes), align: 0
+  Segment part 5. ROOT        Intra module refs:   initUCS
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_UCSCTL4_L            0168 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           UCSCTL4                 0168 
+           UCSCTL4_H               0169 
+           UCSCTL4_L               0168 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 016C - 016D (0x2 bytes), align: 0
+  Segment part 6. ROOT        Intra module refs:   initUCS
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_UCSCTL6_L            016C 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           UCSCTL6                 016C 
+           UCSCTL6_H               016D 
+           UCSCTL6_L               016C 
+    -------------------------------------------------------------------------
+DATA16_AN
+  Relative segment, address: 016E - 016F (0x2 bytes), align: 0
+  Segment part 7. ROOT        Intra module refs:   initUCS
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _A_UCSCTL7_L            016E 
+           LOCAL                   ADDRESS         
+           =====                   =======         
+           UCSCTL7                 016E 
+           UCSCTL7_H               016F 
+           UCSCTL7_L               016E 
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 84C6 - 84FB (0x36 bytes), align: 1
+  Segment part 9.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           initUCS                 84C6            main (main)
+               CSTACK = 00000000 ( 00000004 )
+
+    *************************************************************************
+
+  FILE NAME : D:\software\IAR\430\lib\dlib\dl430xllfn.r43
+  LIBRARY MODULE, NAME : ?__dbg_break
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 87E0 - 87E1 (0x2 bytes), align: 1
+  Segment part 2.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           __DebugBreak            87E0            __exit (?__exit)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?__exit
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 8770 - 8783 (0x14 bytes), align: 1
+  Segment part 2.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           __exit                  8770            Segment part 6 (?_exit)
+                                                   _exit (?_exit)
+               calls direct
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?_exit
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 87DC, align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _exit                   87DC            exit (?exit)
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 87DC - 87DF (0x4 bytes), align: 1
+  Segment part 6.             Intra module refs:   _exit
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?cstart
+
+  SEGMENTS IN THE MODULE
+  ======================
+CSTACK
+  Relative segment, address: 5B60, align: 1
+  Segment part 1.
+    -------------------------------------------------------------------------
+CODE_I
+  Relative segment, address: 1C00, align: 1
+  Segment part 5.
+    -------------------------------------------------------------------------
+CODE_ID
+  Relative segment, address: 89A4, align: 1
+  Segment part 6.
+    -------------------------------------------------------------------------
+DATA20_Z
+  Relative segment, address: 1D6C, align: 1
+  Segment part 7.
+    -------------------------------------------------------------------------
+DATA20_I
+  Relative segment, address: 1C00, align: 1
+  Segment part 8.
+    -------------------------------------------------------------------------
+DATA20_ID
+  Relative segment, address: 89A2, align: 1
+  Segment part 9.
+    -------------------------------------------------------------------------
+DATA20_C
+  Relative segment, address: 87E2, align: 1
+  Segment part 10.
+    -------------------------------------------------------------------------
+DATA20_N
+  Relative segment, address: 1D7A, align: 1
+  Segment part 12.
+    -------------------------------------------------------------------------
+CSTART
+  Relative segment, address: 5C00 - 5C03 (0x4 bytes), align: 1
+  Segment part 15.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           __program_start         5C00            ?reset_vector (?reset_vector)
+                                                   Absolute parts (?ABS_ENTRY_MOD)
+           ?cstart_begin           5C00 
+    -------------------------------------------------------------------------
+CSTART
+  Relative segment, address: 5C04 - 5C13 (0x10 bytes), align: 1
+  Segment part 21.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?cstart_init_zero20     5C04            AmrTimerIntProcess::NormalExpired (TDC-GP22)
+                                                   ID_Bytes (TDC-GP22)
+                                                   WFMCountInfo (TDC-GP22)
+                                                   WfmInfo (TDC-GP22)
+                                                   displayFre (TDC-GP22)
+                                                   g_PW1STValue (params)
+                                                   g_averageTimeResultDown (params)
+                                                   g_averageTimeResultUp (params)
+                                                   g_calibrateCorrectionFactor (params)
+                                                   g_calibrateResult (params)
+                                                   g_downTimeOutFlag (params)
+                                                   g_tdcInterruptFlag (params)
+                                                   g_tdcStatusRegister (params)
+                                                   g_timeOfFlight (params)
+                                                   g_timeOfFlightBuffer (params)
+                                                   g_timeOfFlight_ave (params)
+                                                   g_timeResult3 (params)
+                                                   g_tofDisplay (params)
+                                                   g_upTimeOutFlag (params)
+                                                   g_valueOpenCount (params)
+                                                   g_valueOpenFlag (params)
+                                                   g_waterLineSpeed (params)
+                                                   g_waterSurfaceSpeed (params)
+    -------------------------------------------------------------------------
+CSTART
+  Relative segment, address: 5C14 - 5C27 (0x14 bytes), align: 1
+  Segment part 22.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?cstart_init_copy20     5C14            g_batteryLevel (params)
+    -------------------------------------------------------------------------
+CSTART
+  Relative segment, address: 5C28 - 5C2F (0x8 bytes), align: 1
+  Segment part 26.            Intra module refs:   Segment part 15
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?cstart_call_main       5C28 
+           ?cstart_end             5C30 
+    -------------------------------------------------------------------------
+CODE_ID
+  Relative segment, address: 89A4, align: 1
+  Segment part 27.            Intra module refs:   Segment part 5
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?reset_vector
+
+  SEGMENTS IN THE MODULE
+  ======================
+RESET
+  Relative segment, address: FFFE - FFFF (0x2 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?reset_vector           FFFE            Segment part 15 (?cstart)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?exit
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 87D4 - 87D7 (0x4 bytes), align: 1
+  Segment part 2.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           exit                    87D4            Segment part 26 (?cstart)
+               calls direct
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?Mul32fHw32
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 7AB2 - 7BC7 (0x116 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?Mul32fHw32             7AB2            AmrTimerIntProcess (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?Cast32f32i
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 7EDC - 7EEF (0x14 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _Cast32sto32f           7EDC            readPW1STRegisterTDCGP22 (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 7EF0 - 7F6D (0x7e bytes), align: 1
+  Segment part 1.             Intra module refs:   _Cast32sto32f
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _Cast32uto32f           7EF0            AmrTimerIntProcess (TDC-GP22)
+                                                   dotHextoDotDec (functions)
+                                                   readPW1STRegisterTDCGP22 (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : _Cast32fto32u
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 87A4 - 87AF (0xc bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _Cast32fto32u           87A4            CalcVolume (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : _Cast32fto32s
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 84FC - 852D (0x32 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _Cast32fto32s           84FC            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?FLT_Extract
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 830C - 8357 (0x4c bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?FLT_Extract            830C            _Cast32fto32s (_Cast32fto32s)
+                                                   _Cast32fto32u (_Cast32fto32u)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?FLT_EQ
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 855E - 858D (0x30 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?FLT_EQ                 855E            AmrTimerIntProcess (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?FLT_GE
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 8264 - 82B9 (0x56 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?FLT_GE                 8264            AmrTimerIntProcess (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?FLT_LT
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 82BA - 830B (0x52 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?FLT_LT                 82BA            AmrTimerIntProcess (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : _Div32f
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 774E - 787D (0x130 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _Div32f                 774E            calibrateResonator (TDC-GP22)
+                                                   dotHextoDotDec (functions)
+                                                   readPW1STRegisterTDCGP22 (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : _Add32f
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 7496 - 7499 (0x4 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _Sub32f                 7496            AmrTimerIntProcess (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 749A - 75F9 (0x160 bytes), align: 1
+  Segment part 1.             Intra module refs:   _Sub32f
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           _Add32f                 749A            AmrTimerIntProcess (TDC-GP22)
+                                                   dotHextoDotDec (functions)
+                                                   readPW1STRegisterTDCGP22 (TDC-GP22)
+                                                   ultrasonicTimeOfFlightMeasure (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?DivMod32u
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 858E - 85BD (0x30 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?DivMod32u              858E            ?DivMod32s (?DivMod32s)
+                                                   CalcVolume (TDC-GP22)
+                                                   Display_Cum_Icon (lcd)
+                                                   Display_Tof_Icon (lcd)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?DivMod32s
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 83E0 - 841F (0x40 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?DivMod32s              83E0            ultrasonicTimeOfFlightMeasure (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?ShiftRight16s_n
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 87BA - 87BB (0x2 bytes), align: 1
+  Segment part 3.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?ShiftRight16s_4        87BA            dotHextoDotDec (functions)
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 87BC - 87C3 (0x8 bytes), align: 1
+  Segment part 4.             Intra module refs:   ?ShiftRight16s_4
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?ShiftRight16s_3        87BC 
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?memcpy
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 8706 - 8721 (0x1c bytes), align: 1
+  Segment part 2.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           memcpy                  8706            __data20_memcpy (?memzero)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?memset
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 8722 - 873D (0x1c bytes), align: 1
+  Segment part 2.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           memset                  8722            ultrasonicWaterMeterParamInit (TDC-GP22)
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?memzero
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 8758 - 876F (0x18 bytes), align: 1
+  Segment part 5.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           __data20_memzero        8758            ?cstart_init_zero20 (?cstart)
+    -------------------------------------------------------------------------
+<CODE> 1 (was CODE)
+  Relative segment, address: 87D8 - 87DB (0x4 bytes), align: 1
+  Segment part 6.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           __data20_memcpy         87D8            ?cstart_init_copy20 (?cstart)
+               calls direct
+
+    -------------------------------------------------------------------------
+  LIBRARY MODULE, NAME : ?Mul32Hw32
+
+  SEGMENTS IN THE MODULE
+  ======================
+<CODE> 1 (was CODE)
+  Relative segment, address: 8638 - 865B (0x24 bytes), align: 1
+  Segment part 0.
+           ENTRY                   ADDRESS         REF BY
+           =====                   =======         ======
+           ?Mul32Hw32              8638            dotHextoDotDec (functions)
+
+
+
+
+                ****************************************
+                *                                      *
+                *      SEGMENTS IN ADDRESS ORDER       *
+                *                                      *
+                ****************************************
+
+
+SEGMENT              SPACE    START ADDRESS   END ADDRESS     SIZE  TYPE  ALIGN
+=======              =====    =============   ===========     ====  ====  =====
+DATA16_AN                              0102 - 0103               2   rel    0
+                                       015C - 015D               2 
+                                       0162 - 0165               4 
+                                       0168 - 0169               2 
+                                       016C - 016F               4 
+                                       0204 - 0205               2 
+                                       0218 - 021D               6 
+                                       0222 - 0225               4 
+                                       0262 - 0265               4 
+                                       026A - 026B               2 
+                                       0282 - 0285               4 
+                                       028A - 028B               2 
+                                       0340 - 0343               4 
+                                       0352 - 0353               2 
+                                       05C8 - 05C8               1 
+                                       0660 - 0661               2 
+                                       0666 - 0667               2 
+                                       066C - 066C               1 
+                                       066E - 066E               1 
+                                       067C - 067D               2 
+CODE_I                                    1C00                       rel    1
+DATA20_I                               1C00 - 1C00               1   rel    1
+DATA20_Z                               1C02 - 1D79             178   rel    1
+DATA20_N                                  1D7A                       rel    1
+CSTACK                                 5B60 - 5BFF              A0   rel    1
+CSTART                                 5C00 - 5C2F              30   rel    1
+ISR_CODE                               5C30 - 5C4B              1C   rel    1
+<CODE> 1                               5C4C - 87E1            2B96   rel    1
+DATA20_C                               87E2 - 89A1             1C0   rel    1
+DATA20_ID                              89A2 - 89A2               1   rel    1
+CODE_ID                                   89A4                       rel    1
+INTVEC                                 FF80 - FFED              6E   com    1
+RESET                                  FFFE - FFFF               2   rel    1
+
+                ****************************************
+                *                                      *
+                *        END OF CROSS REFERENCE        *
+                *                                      *
+                ****************************************
+
+ 11 346 bytes of CODE  memory
+    537 bytes of DATA  memory (+ 53 absolute )
+    449 bytes of CONST memory
+
+Errors: none
+Warnings: none
+

@@ -1,0 +1,17 @@
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Sonar27\WaterFlowDemo.exe
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Sonar27\WaterFlowDemo.pdb
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Sonar27\mscorlib.dll
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Sonar27\zh-Hans\mscorlib.resources.dll
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Sonar27\normidna.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Sonar27\normnfc.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Sonar27\normnfd.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Sonar27\normnfkc.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\bin\Sonar27\normnfkd.nlp
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Sonar27\WaterFlowDemo.csprojResolveAssemblyReference.cache
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Sonar27\MainWindow.baml
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Sonar27\MainWindow.g.cs
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Sonar27\App.g.cs
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Sonar27\WaterFlowDemo_MarkupCompile.cache
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Sonar27\WaterFlowDemo.g.resources
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Sonar27\WaterFlowDemo.exe
+D:\WorkSpace2\上海电机学院\龙芯智能水表\WaterFlowDemo\obj\Sonar27\WaterFlowDemo.pdb

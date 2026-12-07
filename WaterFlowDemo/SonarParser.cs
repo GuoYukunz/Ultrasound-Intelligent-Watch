@@ -19,20 +19,35 @@ namespace WaterFlowDemo
         public double BackwardPs { get; set; }
         public long Dtof { get; set; }
         public bool HasDtof { get; set; }
+        public bool IsDiagnostic { get; set; }
+        public double DiagnosticForwardPs { get; set; }
+        public double DiagnosticBackwardPs { get; set; }
+        public double StartForwardPs { get; set; }
+        public double StartBackwardPs { get; set; }
+        public long RawDtofPs { get; set; }
+        public long PhaseDtofPs { get; set; }
+        public long CyclePs { get; set; }
+        public bool DiagnosticUsesAbsoluteTime { get; set; }
+        public long? AbsoluteForwardPs { get; set; }
+        public long? AbsoluteBackwardPs { get; set; }
         public DateTime ReceivedAt { get; set; }
     }
 
-    /// <summary>
-    /// 解析 26.sonar_lcd_measure 的串口输出。支持两种格式：
-    ///   SONAR_DATA,&lt;seq&gt;,&lt;dtof_ps&gt;,&lt;forward_ps&gt;,&lt;backward_ps&gt;
-    ///   DTOF=123 , Mtime = 456 / tof_f =68508424 , tof_b =69668912   （旧固件逐行打印）
-    /// 同时容错 SSCOM 加的时间戳前缀和行内空格。
-    /// </summary>
+    /// <summary>解析 26 的正式帧格式、旧格式以及 27 的诊断计算行。</summary>
     public sealed class SonarLineParser
     {
-        private const int DuplicateWindowMs = 150;   // 同一帧被两种格式重复打印的判重窗口
-        private const int SonarDataHoldMs = 1200;    // 出现过 SONAR_DATA 后，忽略旧格式，避免重复计数
+        private const int DuplicateWindowMs = 150;   // 同一帧被重复打印时的判重窗口
+        private const int SonarDataHoldMs = 1200;    // SONAR_DATA 后忽略旧格式，避免重复计数
 
+        private const int DiagnosticHitCount = 12;
+        private const int DiagnosticTrim = 3;
+        private const long DefaultDiagnosticCyclePs = 964000;
+
+        private long _lastDiagnosticSequence = -1;
+        private long _diagnosticCyclePs = DefaultDiagnosticCyclePs;
+        private readonly long?[,] _hitTofPs = new long?[2, DiagnosticHitCount];
+        private readonly long?[] _hitStartPs = new long?[2];
+        private long _hitSequence = -1;
         private DateTime _lastEmit = DateTime.MinValue;
         private DateTime _lastSonarData = DateTime.MinValue;
         private double _lastForward = double.NaN;
@@ -60,6 +75,35 @@ namespace WaterFlowDemo
                 return SonarParseResult.None;
             }
 
+            if (payload.StartsWith("SONAR27_BOOT", StringComparison.OrdinalIgnoreCase))
+            {
+                _lastDiagnosticSequence = -1;
+                _hitSequence = -1;
+                _diagnosticCyclePs = DefaultDiagnosticCyclePs;
+                return SonarParseResult.None;
+            }
+            if (payload.StartsWith("SONAR27_READY,", StringComparison.OrdinalIgnoreCase))
+            {
+                _lastDiagnosticSequence = -1;
+                _hitSequence = -1;
+                _diagnosticCyclePs = DefaultDiagnosticCyclePs;
+                foreach (string part in payload.Split(','))
+                {
+                    long cycle;
+                    if (part.StartsWith("cycle_ps=", StringComparison.OrdinalIgnoreCase)
+                        && TryDiagnosticInteger(part.Substring(9), out cycle) && cycle > 0)
+                        _diagnosticCyclePs = cycle;
+                }
+                return SonarParseResult.None;
+            }
+            if (payload.StartsWith("SONAR27_CALC,", StringComparison.OrdinalIgnoreCase))
+            {
+                return ParseDiagnostic(payload, out frame);
+            }
+            if (payload.StartsWith("SONAR27,", StringComparison.OrdinalIgnoreCase))
+            {
+                return ParseSonarHit(payload, out frame);
+            }
             if (payload.StartsWith("SONAR_DATA", StringComparison.OrdinalIgnoreCase))
             {
                 return ParseSonarData(payload, out frame);
@@ -70,6 +114,150 @@ namespace WaterFlowDemo
                 return ParseTofLine(payload, out frame);
             }
             return SonarParseResult.None;
+        }
+
+        private SonarParseResult ParseSonarHit(string payload, out SonarFrame frame)
+        {
+            frame = null;
+            string[] parts = payload.Split(',');
+            long sequence, startPs, tofPs;
+            int hit;
+            if (parts.Length < 9 || !TryDiagnosticSequence(parts[1], out sequence)
+                || (parts[2].Trim() != "F" && parts[2].Trim() != "B")
+                || !int.TryParse(parts[3].Trim(), NumberStyles.Integer, CultureInfo.InvariantCulture, out hit)
+                || hit < 0 || hit >= DiagnosticHitCount)
+                return SonarParseResult.Invalid;
+
+            if (sequence <= _lastDiagnosticSequence) return SonarParseResult.Duplicate;
+            if (hit < DiagnosticTrim || hit >= DiagnosticHitCount - DiagnosticTrim) return SonarParseResult.None;
+            if (!TryDiagnosticStart(parts[7], out startPs)
+                || !TryDiagnosticInteger(parts[8], out tofPs)
+                || !IsPlausible(tofPs, tofPs))
+                return SonarParseResult.Invalid;
+
+            if (sequence < _hitSequence) return SonarParseResult.None;
+            if (_hitSequence != sequence)
+            {
+                _hitSequence = sequence;
+                Array.Clear(_hitTofPs, 0, _hitTofPs.Length);
+                Array.Clear(_hitStartPs, 0, _hitStartPs.Length);
+            }
+            int dir = parts[2].Trim() == "F" ? 0 : 1;
+            if (_hitStartPs[dir].HasValue && _hitStartPs[dir].Value != startPs) return SonarParseResult.Invalid;
+            _hitStartPs[dir] = startPs;
+            _hitTofPs[dir, hit] = tofPs;
+
+            long sumF = 0, sumB = 0;
+            for (int j = DiagnosticTrim; j < DiagnosticHitCount - DiagnosticTrim; j++)
+            {
+                if (!_hitTofPs[0, j].HasValue || !_hitTofPs[1, j].HasValue) return SonarParseResult.None;
+                sumF += _hitTofPs[0, j].Value;
+                sumB += _hitTofPs[1, j].Value;
+            }
+            long forward = sumF / (DiagnosticHitCount - 2 * DiagnosticTrim);
+            long backward = sumB / (DiagnosticHitCount - 2 * DiagnosticTrim);
+            long raw = backward - forward;
+            long phase = FoldPhase(raw, _diagnosticCyclePs);
+            long sf = _hitStartPs[0].Value, sb = _hitStartPs[1].Value;
+            return BuildDiagnosticFrame(sequence, forward, backward, sf, sb, raw, phase,
+                _diagnosticCyclePs, false, forward + sf, backward + sb, out frame);
+        }
+
+        private SonarParseResult ParseDiagnostic(string payload, out SonarFrame frame)
+        {
+            frame = null;
+            string[] parts = payload.Split(',');
+            long sequence, raw, phase, cycle, forward, backward, startForward, startBackward;
+            bool legacy = parts.Length == 9;
+            if ((!legacy && parts.Length != 12)
+                || !TryDiagnosticSequence(parts[1], out sequence)
+                || !TryDiagnosticInteger(parts[2], out forward) || !TryDiagnosticInteger(parts[3], out backward)
+                || !TryDiagnosticStart(parts[4], out startForward) || !TryDiagnosticStart(parts[5], out startBackward)
+                || !TryDiagnosticInteger(parts[6], out raw) || !TryDiagnosticInteger(parts[7], out phase)
+                || !TryDiagnosticInteger(parts[8], out cycle) || cycle <= 0 || !IsPlausible(forward, backward))
+                return SonarParseResult.Invalid;
+
+            if (sequence <= _lastDiagnosticSequence) return SonarParseResult.Duplicate;
+            long absF, absB, absDtof;
+            if (!legacy)
+            {
+                if (!TryDiagnosticInteger(parts[9], out absF) || !TryDiagnosticInteger(parts[10], out absB)
+                    || !TryDiagnosticInteger(parts[11], out absDtof)
+                    || raw != backward - forward || phase != FoldPhase(raw, cycle)
+                    || absF != startForward + forward || absB != startBackward + backward || absDtof != absB - absF)
+                    return SonarParseResult.Invalid;
+            }
+            else
+            {
+                absF = forward;
+                absB = backward;
+            }
+            _diagnosticCyclePs = cycle;
+            return BuildDiagnosticFrame(sequence, forward, backward, startForward, startBackward,
+                raw, phase, cycle, legacy, absF, absB, out frame);
+        }
+
+        private SonarParseResult BuildDiagnosticFrame(long sequence, long forward, long backward,
+            long startForward, long startBackward, long raw, long phase, long cycle,
+            bool legacy, long absF, long absB, out SonarFrame frame)
+        {
+            _lastDiagnosticSequence = sequence;
+            frame = new SonarFrame
+            {
+                Sequence = sequence,
+                HasSequence = true,
+                ForwardPs = forward,
+                BackwardPs = backward,
+                Dtof = raw,
+                HasDtof = true,
+                IsDiagnostic = true,
+                DiagnosticForwardPs = forward,
+                DiagnosticBackwardPs = backward,
+                StartForwardPs = startForward,
+                StartBackwardPs = startBackward,
+                RawDtofPs = raw,
+                PhaseDtofPs = phase,
+                CyclePs = cycle,
+                DiagnosticUsesAbsoluteTime = legacy,
+                AbsoluteForwardPs = absF,
+                AbsoluteBackwardPs = absB,
+                ReceivedAt = DateTime.Now
+            };
+            return SonarParseResult.Frame;
+        }
+
+        private static long FoldPhase(long raw, long cycle)
+        {
+            long phase = raw % cycle;
+            if (phase >= (cycle + 1) / 2) phase -= cycle;
+            if (phase < -(cycle / 2)) phase += cycle;
+            return phase;
+        }
+
+        private static bool TryDiagnosticInteger(string value, out long result)
+        {
+            int parsed;
+            bool ok = int.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out parsed);
+            result = parsed;
+            return ok;
+        }
+
+        private static bool TryDiagnosticSequence(string value, out long result)
+        {
+            uint parsed;
+            bool ok = uint.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out parsed);
+            result = parsed;
+            return ok;
+        }
+
+        private static bool TryDiagnosticStart(string value, out long result)
+        {
+            if (TryDiagnosticInteger(value, out result)) return true;
+            uint unsigned;
+            // The old firmware printed a signed TDC start through %u.
+            if (!uint.TryParse(value, NumberStyles.Integer, CultureInfo.InvariantCulture, out unsigned)) return false;
+            result = unchecked((int)unsigned);
+            return true;
         }
 
         private SonarParseResult ParseSonarData(string payload, out SonarFrame frame)
@@ -188,7 +376,7 @@ namespace WaterFlowDemo
         /// </summary>
         private static string CutToTag(string line)
         {
-            string[] tags = new string[] { "SONAR_DATA", "tof_f", "tof_b", "FLOW_DATA" };
+            string[] tags = new string[] { "SONAR27_CALC", "SONAR27", "SONAR_DATA", "tof_f", "tof_b", "FLOW_DATA" };
             for (int i = 0; i < tags.Length; i++)
             {
                 int index = line.IndexOf(tags[i], StringComparison.OrdinalIgnoreCase);

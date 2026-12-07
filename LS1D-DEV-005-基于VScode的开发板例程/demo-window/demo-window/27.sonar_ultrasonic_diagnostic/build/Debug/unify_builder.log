@@ -1,0 +1,48 @@
+[2026-11-28 16:09:05]	[info] incremental build: 25 source files changed
+These source files will be recompiled
+---
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\UserSrc\GlobalDef.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\UserSrc\SonarDiag.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\UserSrc\UserClock.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\UserSrc\UserGpio.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\UserSrc\UserUart.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_adc.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_clock.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_exti.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_flash.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_gpio.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_i2c.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_lcd.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_measure.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_power.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_printf.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_rtc.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_spi.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_str_other.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_timer.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_uart.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_wdg.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\target\ls1d_std_Interrupt.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\target\main.c': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\target\sonar.S': object (.o) file not exist
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\target\start.S': object (.o) file not exist
+
+[2026-11-28 16:09:06]	[done]
+	build successfully !
+
+[2026-12-01 20:50:29]	[info] incremental build: 6 source files changed
+These source files will be recompiled
+---
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\UserSrc\SonarDiag.c': source file has been changed.
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\UserSrc\UserClock.c': source file has been changed.
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_flash.c': dependence 'd:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\UserInc\UserClock.h' has been changed.
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\driver\ls1d_std_timer.c': dependence 'd:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\UserInc\UserClock.h' has been changed.
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\target\ls1d_std_Interrupt.c': source file has been changed.
+'d:\WorkSpace2\上海电机学院\龙芯智能水表\LS1D-DEV-005-基于VScode的开发板例程\demo-window\demo-window\27.sonar_ultrasonic_diagnostic\target\main.c': source file has been changed.
+
+[2026-12-01 20:50:29]	[done]
+	build successfully !
+
+[2026-12-01 20:53:08]	[done]
+	build successfully !
+

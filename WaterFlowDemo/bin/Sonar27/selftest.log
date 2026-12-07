@@ -1,0 +1,57 @@
+WaterFlowDemo 自检  2026-12-01 20:52:36
+------------------------------------------------------------
+[PASS] SONAR_DATA：逗号后带空格也能解析
+[PASS] SSCOM 时间戳前缀被剥离
+[PASS] 只有 DTOF 行时不急于出帧
+[PASS] 旧格式 tof_f/tof_b 回退解析
+[PASS] 同一帧两种格式只计一次
+[PASS] 全 0 数据判为无效
+[PASS] SONAR27_CALC 诊断行解析且保留相位字段
+[PASS] 重复诊断帧按序号去重
+[PASS] 诊断周期为零时拒绝帧
+[PASS] SONAR27 hit 3–8 双向齐备后自动计算帧且读取正确的起点列
+[PASS] 从 hit 重建后，余下 hit 不再出帧
+[PASS] 已按 hit 重建的序号不被迟到的 CALC 重复计数
+[PASS] 新诊断帧的两个时差口径分开，允许负起始偏移
+[PASS] 先到 CALC 后，同序号的逐 hit 都不会覆盖诊断帧
+[PASS] 板子重启后接受重新从 1 开始的序号
+[PASS] SONAR27 错误行不会混入飞行时间帧
+[PASS] 拒绝两个时差口径不一致的 CALC 行
+[PASS] 无效的中间 hit 不参与重建
+[PASS] 无效的边缘 hit 正常丢弃
+[PASS] 调试噪声行被忽略
+[PASS] demo 示例 Tf=27.001/Tr=27.053/L=40/θ=45 → 2.013507 m/s
+[PASS] 扣掉 52ns 零点后流速为 0
+[PASS] 逆流时流速为负
+[PASS] 等效声速 1480.1 m/s ≈ 1480
+[PASS] 扣除 d=27.5µs 后流速 3.273 m/s
+[PASS] 扣除 d 后实测声速 1506.2 m/s
+[PASS] DN15 流量 2.090 m³/h
+[PASS] DN12 流量 1.338 m³/h
+[PASS] DN19.4 流量 3.497 m³/h
+[PASS] 时间为 0 时抛出参数异常
+[PASS] 夹角 90° 被拒绝
+[PASS] TEMP 旧格式回退（resF）
+[PASS] TEMPC 原始值行
+[PASS] TEMPC 带固件温度
+[PASS] TEMP 新格式取 resB−stsB
+[PASS] TEMP,25.3 直接温度
+[PASS] TEMP_C=26.1 直接温度
+[PASS] TEMP,timeout 识别
+[PASS] TEMPCODE 标记
+[PASS] SCAN 调试行忽略
+[PASS] 两点标定 8000 → 20.0°C
+[PASS] 固件默认标定 73532188 → 33.65°C
+[PASS] 两点原始值相同时转换无效
+[PASS] 0°C 声速 1402.4 m/s
+[PASS] 20°C 声速 1482.4 m/s
+[PASS] 25°C 声速 1496.7 m/s
+[PASS] 20°C 反推声程 101.8 mm
+[PASS] 温度法流速 1.931 m/s
+[PASS] 反推声程（扣 d）62.00 mm
+[PASS] 温度法（扣 d）3.273 m/s
+[PASS] 整段样例日志解析出 4 帧（实际 4）
+[PASS] 最后一帧取到 69464724 ps
+       最后一帧 Tf=69.502088μs Tr=69.464724μs → v=-0.219 m/s（L=40mm,θ=45°）
+------------------------------------------------------------
+结果：52 通过 / 0 失败
